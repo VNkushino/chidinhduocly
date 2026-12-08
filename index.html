@@ -141,22 +141,19 @@
       color: var(--tag-text);
     }
 
-        /* YouTube + Local Audio Music Bar */
-    .yt-music-wrapper {
-      margin-bottom: 16px;
-      padding: 10px 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-    }
+    /* YouTube Music Bar */
     .yt-music-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
+      margin-bottom: 16px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
     }
-    .yt-music-bar input[type="text"] {
-      flex: 1 1 220px;
+    .yt-music-bar input {
+      flex: 1;
       min-width: 0;
       padding: 8px 11px;
       border-radius: 8px;
@@ -165,49 +162,21 @@
       color: var(--text);
       font-size: 13.5px;
     }
-    .yt-music-bar input[type="text"]::placeholder { color: var(--placeholder); }
+    .yt-music-bar input::placeholder { color: var(--placeholder); }
     .yt-music-bar button {
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 8px 14px;
+      font-size: 13.5px;
       border-radius: 8px;
       white-space: nowrap;
     }
-    .yt-status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .yt-status-row.warn {
-      color: #d97706;
-      font-weight: 600;
-    }
-    body.dark-mode .yt-status-row.warn {
-      color: #fbbf24;
-    }
-    .yt-mini-box {
-      margin-top: 8px;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #000;
-      max-height: 145px;
-      transition: max-height 0.25s ease, margin-top 0.25s ease, opacity 0.25s ease;
-    }
-    .yt-mini-box.collapsed {
-      max-height: 2px;
-      margin-top: 4px;
-      opacity: 0.05;
-    }
-    .yt-mini-box iframe {
-      width: 256px;
-      height: 144px;
-      border: 0;
+    .yt-hidden-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
     }
 
     /* Main Mode Tabs */
@@ -614,6 +583,10 @@
 </head>
 <body>
 
+<div class="yt-hidden-player">
+  <div id="ytPlayer"></div>
+</div>
+
 <div class="container">
   <div class="header-top">
     <h1>💊 Trọn Bộ 6 Nhóm: Chỉ Định – CCĐ – ADR (Lớp 23DS112)</h1>
@@ -623,26 +596,16 @@
     </div>
   </div>
 
-    <!-- Thanh phát nhạc YouTube hoặc file MP3 trên máy -->
-  <div class="yt-music-wrapper">
-    <div class="yt-music-bar">
-      <input
-        type="text"
-        id="ytUrlInput"
-        placeholder="Dán link YouTube (watch, youtu.be, shorts, playlist)..."
-        onkeydown="if(event.key==='Enter') loadYoutubeFromInput()"
-      />
-      <button class="btn-primary" onclick="loadYoutubeFromInput()">▶ Phát YT</button>
-      <button onclick="document.getElementById('localAudioInput').click()" title="Chọn file nhạc có sẵn trên máy tính">📂 Nhạc máy</button>
-      <button onclick="toggleMiniVideo()" id="btnToggleMiniVideo" title="Ẩn/hiện khung video nhỏ">📺 Khung YT</button>
-      <input type="file" id="localAudioInput" accept="audio/*" style="display:none" onchange="handleLocalAudioFile(this)" />
-    </div>
-    <div class="yt-status-row" id="ytStatusText">🎵 Nhạc nền: Chạm bất kỳ đâu hoặc bấm ▶ Phát YT / 📂 Nhạc máy</div>
-    <div class="yt-mini-box" id="ytMiniBox">
-      <div id="ytPlayer"></div>
-    </div>
+  <!-- Thanh dán link YouTube phát nhạc nền -->
+  <div class="yt-music-bar">
+    <input
+      type="text"
+      id="ytUrlInput"
+      placeholder="Dán link YouTube nhạc nền vào đây (VD: https://youtu.be/...)"
+      onkeydown="if(event.key==='Enter') loadYoutubeFromInput()"
+    />
+    <button class="btn-primary" onclick="loadYoutubeFromInput()">▶ Phát</button>
   </div>
-  <audio id="localAudioPlayer" loop></audio>
 
   <!-- 4 CHẾ ĐỘ LUYỆN TẬP -->
   <div class="mode-tabs">
@@ -1644,187 +1607,91 @@
     try { if (localStorage.getItem("qzdltest_6nhom_theme") === "dark") applyTheme(true); } catch (e) {}
   })();
 
-    /* ================= YOUTUBE + LOCAL MP3 + SYNTH MUSIC CONTROLLER ================= */
+  /* ================= YOUTUBE + SYNTH FALLBACK MUSIC ================= */
   const DEFAULT_YT_ID = "lTRiuFIWV54";
   let currentYtId = DEFAULT_YT_ID;
-  let currentListId = null;
   let ytPlayer = null;
   let ytReady = false;
   let userMutedMusic = false;
-  let audioSourceMode = "yt"; // "yt" | "local" | "synth"
+  let useSynthFallback = false;
   let audioCtx = null;
   let synthTimer = null;
-  let miniVideoCollapsed = false;
 
   const musicBtn = document.getElementById("musicToggleBtn");
   const ytInput = document.getElementById("ytUrlInput");
-  const ytStatusEl = document.getElementById("ytStatusText");
-  const ytMiniBox = document.getElementById("ytMiniBox");
-  const localAudio = document.getElementById("localAudioPlayer");
-  const isFileProtocol = window.location.protocol === "file:";
 
-  function setMusicStatus(msg, isWarn = false) {
-    if (!ytStatusEl) return;
-    ytStatusEl.innerHTML = msg;
-    ytStatusEl.classList.toggle("warn", isWarn);
-  }
-
-  function toggleMiniVideo() {
-    miniVideoCollapsed = !miniVideoCollapsed;
-    ytMiniBox.classList.toggle("collapsed", miniVideoCollapsed);
-    document.getElementById("btnToggleMiniVideo").innerText = miniVideoCollapsed ? "📺 Hiện YT" : "📺 Ẩn YT";
-  }
-
-  function parseYoutubeUrl(url) {
+  function extractYoutubeId(url) {
     if (!url) return null;
     const trimmed = url.trim();
-    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return { videoId: trimmed, listId: null };
-    let videoId = null;
-    let listId = null;
-    const vidMatch = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/);
-    if (vidMatch) videoId = vidMatch[1];
-    const listMatch = trimmed.match(/[?&]list=([a-zA-Z0-9_-]+)/);
-    if (listMatch) listId = listMatch[1];
-    if (!videoId && !listId) return null;
-    return { videoId, listId };
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+    const match = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : null;
   }
 
   (function initSavedYt() {
     try {
       const savedUrl = localStorage.getItem("qzdltest_6nhom_yt");
       if (savedUrl) {
-        const parsed = parseYoutubeUrl(savedUrl);
-        if (parsed) {
-          if (parsed.videoId) currentYtId = parsed.videoId;
-          if (parsed.listId) currentListId = parsed.listId;
+        const parsedId = extractYoutubeId(savedUrl);
+        if (parsedId) {
+          currentYtId = parsedId;
           ytInput.value = savedUrl;
         }
       }
     } catch (e) {}
   })();
 
-  if (isFileProtocol) {
-    setMusicStatus("⚠️ Bạn đang mở file trực tiếp (file://) nên YouTube có thể chặn nhúng. Hãy dùng <strong>📂 Nhạc máy</strong> hoặc chạy qua <code>http://localhost</code> / GitHub Pages.", true);
-  }
+  const ytScriptTag = document.createElement("script");
+  ytScriptTag.src = "https://www.youtube.com/iframe_api";
+  ytScriptTag.onerror = () => {
+    useSynthFallback = true;
+    if (!userMutedMusic) startSynthLoop();
+  };
+  document.head.appendChild(ytScriptTag);
 
-  function createYoutubePlayer() {
-    if (typeof YT === "undefined" || typeof YT.Player !== "function") return;
-    const holder = document.getElementById("ytMiniBox");
-    holder.innerHTML = '<div id="ytPlayer"></div>';
-    ytReady = false;
-
-    const pVars = {
-      autoplay: userMutedMusic ? 0 : 1,
-      loop: 1,
-      controls: 1,
-      modestbranding: 1,
-      rel: 0
-    };
-    if (currentListId) {
-      pVars.listType = "playlist";
-      pVars.list = currentListId;
-    } else if (currentYtId) {
-      pVars.playlist = currentYtId;
-    }
-
+  function onYouTubeIframeAPIReady() {
     ytPlayer = new YT.Player("ytPlayer", {
-      height: "144",
-      width: "256",
-      videoId: currentListId ? undefined : currentYtId,
-      playerVars: pVars,
+      height: "1",
+      width: "1",
+      videoId: currentYtId,
+      playerVars: {
+        autoplay: 1, loop: 1, playlist: currentYtId,
+        controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0
+      },
       events: {
         onReady: (event) => {
           ytReady = true;
-          try {
-            const iframe = event.target.getIframe();
-            if (iframe) {
-              iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-              iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-            }
-          } catch (e) {}
-          event.target.setVolume(55);
-          if (!userMutedMusic && audioSourceMode === "yt") {
-            event.target.playVideo();
-          }
+          event.target.setVolume(45);
+          if (!userMutedMusic) event.target.playVideo();
         },
         onStateChange: (event) => {
-          if (event.data === YT.PlayerState.PLAYING) {
-            const title = (ytPlayer.getVideoData && ytPlayer.getVideoData().title) || "YouTube";
-            setMusicStatus(`🎵 Đang phát YouTube: <strong>${title}</strong>`, false);
-          } else if (event.data === YT.PlayerState.ENDED && !userMutedMusic && !currentListId) {
-            ytPlayer.playVideo();
-          }
+          if (event.data === YT.PlayerState.ENDED && !userMutedMusic) ytPlayer.playVideo();
         },
-        onError: (event) => {
-          const code = event.data;
-          let reason = "Video này không cho phép phát nhúng (lỗi " + code + ").";
-          if (code === 153 || isFileProtocol) {
-            reason = "Trình duyệt đang chặn YouTube do mở file trực tiếp (file://). Hãy bấm <strong>📂 Nhạc máy</strong> để chọn file MP3 hoặc mở qua GitHub Pages / localhost.";
-          } else if (code === 101 || code === 150) {
-            reason = "Chủ kênh YouTube đã tắt tính năng nhúng video này. Hãy thử link YouTube khác (bản lyric/lofi) hoặc chọn <strong>📂 Nhạc máy</strong>.";
-          }
-          setMusicStatus("⚠️ " + reason, true);
-          audioSourceMode = "synth";
+        onError: () => {
+          useSynthFallback = true;
           if (!userMutedMusic) startSynthLoop();
         }
       }
     });
   }
 
-  const ytScriptTag = document.createElement("script");
-  ytScriptTag.src = "https://www.youtube.com/iframe_api";
-  ytScriptTag.onerror = () => {
-    setMusicStatus("⚠️ Không tải được YouTube API (mất mạng). Đang dùng nhạc nền dự phòng hoặc bạn hãy chọn <strong>📂 Nhạc máy</strong>.", true);
-    audioSourceMode = "synth";
-    if (!userMutedMusic) startSynthLoop();
-  };
-  document.head.appendChild(ytScriptTag);
-
-  function onYouTubeIframeAPIReady() {
-    createYoutubePlayer();
-  }
-
   function loadYoutubeFromInput() {
     const rawUrl = ytInput.value.trim();
-    const parsed = parseYoutubeUrl(rawUrl);
-    if (!parsed) {
+    const videoId = extractYoutubeId(rawUrl);
+    if (!videoId) {
       alert("Link YouTube chưa hợp lệ! Hãy dán link dạng https://www.youtube.com/watch?v=... hoặc https://youtu.be/...");
       return;
     }
-
-    currentYtId = parsed.videoId || DEFAULT_YT_ID;
-    currentListId = parsed.listId || null;
+    currentYtId = videoId;
     userMutedMusic = false;
-    audioSourceMode = "yt";
-    localAudio.pause();
+    useSynthFallback = false;
     stopSynthLoop();
     updateMusicUI(true);
-    setMusicStatus("⏳ Đang tải video YouTube...", false);
-
     try { localStorage.setItem("qzdltest_6nhom_yt", rawUrl); } catch (e) {}
-
-    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function" && !currentListId) {
+    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
       ytPlayer.loadVideoById({ videoId: currentYtId, startSeconds: 0 });
       ytPlayer.playVideo();
-    } else {
-      createYoutubePlayer();
     }
-  }
-
-  function handleLocalAudioFile(inputEl) {
-    const file = inputEl.files && inputEl.files[0];
-    if (!file) return;
-    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
-      ytPlayer.pauseVideo();
-    }
-    stopSynthLoop();
-    userMutedMusic = false;
-    audioSourceMode = "local";
-    localAudio.src = URL.createObjectURL(file);
-    localAudio.volume = 0.6;
-    localAudio.play();
-    updateMusicUI(true);
-    setMusicStatus(`🎶 Đang phát nhạc từ máy: <strong>${file.name}</strong>`, false);
   }
 
   function startSynthLoop() {
@@ -1878,32 +1745,22 @@
     if (!userMutedMusic) {
       userMutedMusic = true;
       if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
-      localAudio.pause();
       stopSynthLoop();
       updateMusicUI(false);
     } else {
       userMutedMusic = false;
       updateMusicUI(true);
-      if (audioSourceMode === "local" && localAudio.src) {
-        localAudio.play();
-      } else if (audioSourceMode === "yt" && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
-        ytPlayer.playVideo();
-      } else {
-        startSynthLoop();
-      }
+      if (useSynthFallback) startSynthLoop();
+      else if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else startSynthLoop();
     }
   }
 
   ["click", "touchstart", "keydown"].forEach(evt => {
     document.addEventListener(evt, function unlockAudio() {
       if (!userMutedMusic) {
-        if (audioSourceMode === "local" && localAudio.src && localAudio.paused) {
-          localAudio.play().catch(() => {});
-        } else if (audioSourceMode === "yt" && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
-          ytPlayer.playVideo();
-        } else if (audioSourceMode === "synth") {
-          startSynthLoop();
-        }
+        if (useSynthFallback) startSynthLoop();
+        else if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
       }
       document.removeEventListener(evt, unlockAudio);
     }, { once: true });
