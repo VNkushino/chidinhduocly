@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trọn Bộ 6 Nhóm Thuốc: Chỉ Định – CCĐ – ADR (Lớp 23DS112)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --tag-text: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --heading: #1e293b;
+      --muted: #475569;
+      --placeholder: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --correct-letter: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --wrong-letter: #b91c1c;
+      --fb-ok-bg: #ecfdf5;
+      --fb-ok-border: #10b981;
+      --fb-ok-text: #065f46;
+      --fb-err-bg: #fef2f2;
+      --fb-err-border: #ef4444;
+      --fb-err-text: #7f1d1d;
+      --tip-bg: #fffbeb;
+      --tip-border: #f59e0b;
+      --tip-text: #78350f;
+    }
+
+    body.dark-mode {
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-light: rgba(59, 130, 246, 0.16);
+      --tag-text: #93c5fd;
+      --bg: #090d16;
+      --card: #131c2e;
+      --surface-alt: #1b263b;
+      --text: #f1f5f9;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --placeholder: #94a3b8;
+      --border: #334155;
+      --border-soft: #263348;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --correct-bg: rgba(22, 163, 74, 0.22);
+      --correct-border: #4ade80;
+      --correct-text: #bbf7d0;
+      --correct-letter: #4ade80;
+      --wrong-bg: rgba(220, 38, 38, 0.22);
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --wrong-letter: #f87171;
+      --fb-ok-bg: rgba(16, 185, 129, 0.16);
+      --fb-ok-border: #34d399;
+      --fb-ok-text: #a7f3d0;
+      --fb-err-bg: rgba(239, 68, 68, 0.16);
+      --fb-err-border: #f87171;
+      --fb-err-text: #fecaca;
+      --tip-bg: rgba(245, 158, 11, 0.14);
+      --tip-border: #fbbf24;
+      --tip-text: #fde68a;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .container {
+      max-width: 920px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    @media (min-width: 640px) {
+      body { padding: 22px; }
+      .container { padding: 28px; }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    h1 { font-size: 19px; margin: 0; color: var(--heading); }
+
+    .header-pill-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .header-pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .header-pill-btn.music-on {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--tag-text);
+    }
+
+        /* YouTube + Local Audio Music Bar */
+    .yt-music-wrapper {
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+    .yt-music-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .yt-music-bar input[type="text"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .yt-music-bar input[type="text"]::placeholder { color: var(--placeholder); }
+    .yt-music-bar button {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .yt-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .yt-status-row.warn {
+      color: #d97706;
+      font-weight: 600;
+    }
+    body.dark-mode .yt-status-row.warn {
+      color: #fbbf24;
+    }
+    .yt-mini-box {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #000;
+      max-height: 145px;
+      transition: max-height 0.25s ease, margin-top 0.25s ease, opacity 0.25s ease;
+    }
+    .yt-mini-box.collapsed {
+      max-height: 2px;
+      margin-top: 4px;
+      opacity: 0.05;
+    }
+    .yt-mini-box iframe {
+      width: 256px;
+      height: 144px;
+      border: 0;
+    }
+
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    @media (min-width: 680px) {
+      .mode-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    .mode-tab {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-tab:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .mode-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* Toolbar & Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+    select, button {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    select { font-weight: 600; flex: 1 1 200px; }
+    .toolbar-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .toolbar button:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .quiz-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .toggle-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+    .toggle-chip:hover { border-color: var(--primary); }
+    .toggle-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--tag-text);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+    .stat-ok { color: var(--correct-letter); }
+    .stat-err { color: var(--wrong-letter); }
+
+    .question-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      scroll-margin-top: 14px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--tag-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .col-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .col-badge.ind { background: #dbeafe; color: #1e40af; }
+    .col-badge.ccd { background: #fee2e2; color: #991b1b; }
+    .col-badge.adr { background: #fef3c7; color: #92400e; }
+    body.dark-mode .col-badge.ind { background: rgba(59,130,246,0.25); color: #93c5fd; }
+    body.dark-mode .col-badge.ccd { background: rgba(239,68,68,0.25); color: #fca5a5; }
+    body.dark-mode .col-badge.adr { background: rgba(245,158,11,0.25); color: #fcd34d; }
+
+    .question-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .question-title span.drug-hl { color: var(--primary); }
+
+    .options-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px; }
+    .option-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter { font-weight: 800; color: var(--primary); min-width: 22px; }
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .option-btn.correct .opt-letter { color: var(--correct-letter); }
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .option-btn.wrong .opt-letter { color: var(--wrong-letter); }
+
+    .feedback {
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .feedback.show-correct {
+      display: block;
+      background: var(--fb-ok-bg);
+      border-left: 5px solid var(--fb-ok-border);
+      color: var(--fb-ok-text);
+    }
+    .feedback.show-wrong {
+      display: block;
+      background: var(--fb-err-bg);
+      border-left: 5px solid var(--fb-err-border);
+      color: var(--fb-err-text);
+    }
+
+    .tip-box {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
+      font-size: 13.2px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      scroll-margin-bottom: 20px;
+    }
+    .nav-footer button { flex: 1; padding: 11px 16px; font-size: 14.5px; }
+    .nav-footer button:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+    .nav-footer button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8 !important;
+      color: #ffffff;
+    }
+
+    /* ================= MODE 3: WRITTEN 3-COLUMN EXAM SHEET ================= */
+    .exam-rule-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
+      font-size: 13.3px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .exam-sheet-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .exam-sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .exam-sheet-drug {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .exam-grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .exam-grid-inputs { grid-template-columns: repeat(3, 1fr); }
+    }
+    .exam-col-box label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .exam-col-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .exam-col-box textarea.trap-warn {
+      border-color: #ef4444;
+      background: var(--wrong-bg);
+    }
+    .trap-msg {
+      font-size: 11.8px;
+      color: var(--wrong-letter);
+      font-weight: 700;
+      margin-top: 3px;
+      display: none;
+    }
+    .trap-msg.show { display: block; }
+
+    .exam-solution {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      color: var(--correct-text);
+      font-size: 13.5px;
+      line-height: 1.55;
+      display: none;
+    }
+    .exam-solution.show { display: block; }
+
+    /* ================= MODE 4: QUICK REFERENCE ================= */
+    .ref-search {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .ref-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .ref-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .ref-item-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+    .ref-row {
+      font-size: 13.8px;
+      line-height: 1.55;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Multi-color LED Marquee (Left -> Right) */
+    .credit-marquee {
+      margin-top: 22px;
+      padding: 10px 0;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background: #0b1120;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+    .author-credit {
+      display: inline-block;
+      position: relative;
+      white-space: nowrap;
+      font-family: 'Consolas', 'Courier New', 'Segoe UI', monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      will-change: transform, left;
+      animation:
+        marqueeLeftToRight 7.5s linear infinite,
+        rainbowLedColor 4.5s linear infinite;
+    }
+    @keyframes marqueeLeftToRight {
+      0% { left: 0%; transform: translateX(-100%); }
+      100% { left: 100%; transform: translateX(0%); }
+    }
+    @keyframes rainbowLedColor {
+      0% { color: #ff3b30; text-shadow: 0 0 6px #ff3b30, 0 0 14px rgba(255, 59, 48, 0.85); }
+      14% { color: #ff9500; text-shadow: 0 0 6px #ff9500, 0 0 14px rgba(255, 149, 0, 0.85); }
+      28% { color: #ffd60a; text-shadow: 0 0 6px #ffd60a, 0 0 14px rgba(255, 214, 10, 0.85); }
+      42% { color: #30d158; text-shadow: 0 0 6px #30d158, 0 0 14px rgba(48, 209, 88, 0.85); }
+      57% { color: #00e5ff; text-shadow: 0 0 6px #00e5ff, 0 0 14px rgba(0, 229, 255, 0.85); }
+      71% { color: #3b82f6; text-shadow: 0 0 6px #3b82f6, 0 0 14px rgba(59, 130, 246, 0.85); }
+      85% { color: #bf5af2; text-shadow: 0 0 6px #bf5af2, 0 0 14px rgba(191, 90, 242, 0.85); }
+      93% { color: #ff2d55; text-shadow: 0 0 6px #ff2d55, 0 0 14px rgba(255, 45, 85, 0.85); }
+      100% { color: #ff3b30; text-shadow: 0 0 6px #ff3b30, 0 0 14px rgba(255, 59, 48, 0.85); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-top">
+    <h1>💊 Trọn Bộ 6 Nhóm: Chỉ Định – CCĐ – ADR (Lớp 23DS112)</h1>
+    <div class="header-actions">
+      <button class="header-pill-btn music-on" id="musicToggleBtn" onclick="toggleMusic()" title="Bật / Tắt nhạc">🔊 Bật nhạc</button>
+      <button class="header-pill-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển nền sáng / tối">🌙 Nền tối</button>
+    </div>
+  </div>
+
+    <!-- Thanh phát nhạc YouTube hoặc file MP3 trên máy -->
+  <div class="yt-music-wrapper">
+    <div class="yt-music-bar">
+      <input
+        type="text"
+        id="ytUrlInput"
+        placeholder="Dán link YouTube (watch, youtu.be, shorts, playlist)..."
+        onkeydown="if(event.key==='Enter') loadYoutubeFromInput()"
+      />
+      <button class="btn-primary" onclick="loadYoutubeFromInput()">▶ Phát YT</button>
+      <button onclick="document.getElementById('localAudioInput').click()" title="Chọn file nhạc có sẵn trên máy tính">📂 Nhạc máy</button>
+      <button onclick="toggleMiniVideo()" id="btnToggleMiniVideo" title="Ẩn/hiện khung video nhỏ">📺 Khung YT</button>
+      <input type="file" id="localAudioInput" accept="audio/*" style="display:none" onchange="handleLocalAudioFile(this)" />
+    </div>
+    <div class="yt-status-row" id="ytStatusText">🎵 Nhạc nền: Chạm bất kỳ đâu hoặc bấm ▶ Phát YT / 📂 Nhạc máy</div>
+    <div class="yt-mini-box" id="ytMiniBox">
+      <div id="ytPlayer"></div>
+    </div>
+  </div>
+  <audio id="localAudioPlayer" loop></audio>
+
+  <!-- 4 CHẾ ĐỘ LUYỆN TẬP -->
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tabQuiz" onclick="switchMode('quiz')">1. Trắc nghiệm 3 cột</button>
+    <button class="mode-tab" id="tabTrap" onclick="switchMode('trap')">2. Luyện né bẫy & Dấu X</button>
+    <button class="mode-tab" id="tabExam" onclick="switchMode('exam')">3. Điền phiếu 5 thuốc</button>
+    <button class="mode-tab" id="tabRef" onclick="switchMode('ref')">4. Bảng tra cứu 64 mục</button>
+  </div>
+
+  <!-- BỘ LỌC NHÓM LỚN & CỘT THÔNG TIN -->
+  <div class="toolbar" id="sharedFilterBar">
+    <select id="groupFilter" onchange="handleFilterChange()">
+      <option value="ALL">Tất cả 6 nhóm (64 mục • 161 hoạt chất)</option>
+      <option value="TIÊU HÓA">1. Hệ Tiêu hóa (13 mục • 22 thuốc)</option>
+      <option value="HÔ HẤP">2. Hệ Hô hấp (13 mục • 22 thuốc)</option>
+      <option value="THẦN KINH">3. Hệ Thần kinh (6 mục • 27 thuốc)</option>
+      <option value="ĐÁI THÁO ĐƯỜNG">4. Đái tháo đường (7 mục • 20 thuốc)</option>
+      <option value="KHÁNG SINH">5. Kháng sinh (15 mục • 44 mục)</option>
+      <option value="TĂNG HUYẾT ÁP">6. Tăng huyết áp (10 mục • 26 thuốc)</option>
+    </select>
+    <select id="colFilter" onchange="handleFilterChange()">
+      <option value="ALL">Tất cả 3 cột (CĐ + CCĐ + ADR)</option>
+      <option value="indication">Chỉ hỏi: Chỉ định / Phổ kháng khuẩn</option>
+      <option value="contraindication">Chỉ hỏi: Chống chỉ định</option>
+      <option value="adr">Chỉ hỏi: Tác dụng không mong muốn (ADR)</option>
+    </select>
+    <div class="toolbar-btns" id="quizBtns">
+      <button onclick="resetQuiz(true)">🔀 Trộn đề</button>
+      <button onclick="practiceWrongOnly()" id="btnWrongOnly">🔁 Ôn câu sai (0)</button>
+      <button onclick="resetQuiz(false)">🔄 Làm lại</button>
+    </div>
+  </div>
+
+  <!-- ================= MODE 1: QUIZ 3 COLUMNS ================= -->
+  <div id="sectionQuiz">
+    <div class="quiz-toggles">
+      <button class="toggle-chip" id="chipSingleDrug" onclick="toggleSingleDrug()">
+        🎲 Chế độ Thi thật: Ẩn tên nhóm (Chỉ hiện 1 hoạt chất lẻ)
+      </button>
+    </div>
+
+    <div class="stats-bar">
+      <span id="counterText">Câu 1 / 192</span>
+      <span><span class="stat-ok" id="okText">Đúng: 0</span> &nbsp;|&nbsp; <span class="stat-err" id="errText">Sai: 0</span></span>
+    </div>
+
+    <div class="question-header-row" id="questionAnchor">
+      <span class="tag" id="groupTag">TIÊU HÓA</span>
+      <span class="col-badge ind" id="colTag">Chỉ định / Phổ kháng khuẩn</span>
+    </div>
+
+    <div class="question-title" id="questionTitle">Đang tải câu hỏi...</div>
+
+    <div class="options-list" id="optionsContainer"></div>
+
+    <div class="feedback" id="feedbackBox"></div>
+
+    <div class="nav-footer" id="navFooter">
+      <button id="btnPrev" onclick="prevQuestion()">⬅ Câu trước</button>
+      <button class="btn-primary" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➡</button>
+    </div>
+  </div>
+
+  <!-- ================= MODE 2: EXAM TRAP QUIZ ================= -->
+  <div id="sectionTrap" class="hidden">
+    <div class="exam-rule-banner">
+      <strong>⚠️ Quy tắc chấm phiếu thi Buổi 15:</strong><br>
+      • Cột <strong>Chống chỉ định</strong> (0,25đ): Tối thiểu 2 ý, <u>loại trừ 5 đối tượng chung</u> (<em>suy gan, suy thận, PNCT, PNCCB, mẫn cảm</em>). Bắt buộc gạch <strong>X</strong> nếu không có CCĐ đặc hiệu khác (như <em>AlPO4, Sucralfat, kháng H2, PPIs, Acetylcystein, Bromhexin, Fexofenadin, Loratadin, Cetirizin</em>).<br>
+      • Cột <strong>ADR</strong> (0,25đ): Tối thiểu 2 ý điển hình, <u>loại trừ</u> <em>mẫn cảm / dị ứng</em>.
+    </div>
+
+    <div class="stats-bar">
+      <span id="trapCounter">Câu 1 / 25</span>
+      <span><span class="stat-ok" id="trapOk">Đúng: 0</span> &nbsp;|&nbsp; <span class="stat-err" id="trapErr">Sai: 0</span></span>
+    </div>
+
+    <div class="question-header-row" id="trapAnchor">
+      <span class="tag" id="trapGroupTag">Luyện phản xạ né bẫy quy chế</span>
+      <span class="col-badge ccd" id="trapSubTag">Chống chỉ định & ADR</span>
+    </div>
+
+    <div class="question-title" id="trapTitle">...</div>
+    <div class="options-list" id="trapOptions"></div>
+    <div class="feedback" id="trapFeedback"></div>
+
+    <div class="nav-footer" id="trapFooter">
+      <button id="btnTrapPrev" onclick="prevTrap()">⬅ Câu trước</button>
+      <button class="btn-primary" id="btnTrapNext" onclick="nextTrap()">Câu tiếp theo ➡</button>
+    </div>
+  </div>
+
+  <!-- ================= MODE 3: WRITTEN 3-COLUMN EXAM (5 DRUGS) ================= -->
+  <div id="sectionExam" class="hidden">
+    <div class="exam-rule-banner">
+      <strong>📝 Luyện điền 3 cột phiếu thi (0,75đ / thuốc):</strong> Hệ thống bốc ngẫu nhiên <strong>5 hoạt chất lẻ</strong> thuộc 5 nhóm/hệ khác nhau. Nếu bạn gõ nhầm các từ bị loại trừ (<em>suy gan, suy thận, PNCT, PNCCB, mẫn cảm, dị ứng</em>), ô nhập sẽ tự báo viền đỏ!
+    </div>
+
+    <div id="examSheetList"></div>
+
+    <div class="nav-footer" id="examFooter">
+      <button onclick="generateExamSheet()">🎲 Bốc đề 5 thuốc mới</button>
+      <button class="btn-primary" onclick="revealExamSheet()">📋 Đối chiếu đáp án chuẩn</button>
+    </div>
+  </div>
+
+  <!-- ================= MODE 4: QUICK REFERENCE ================= -->
+  <div id="sectionRef" class="hidden">
+    <input
+      type="text"
+      class="ref-search"
+      id="refSearchInput"
+      placeholder="🔍 Tìm nhanh tên hoạt chất, nhóm thuốc, phổ kháng khuẩn, CCĐ hoặc ADR (VD: Omeprazol, Salbutamol, Cefoperazon, Nimodipin, nhược cơ)..."
+      oninput="renderRefList()"
+    />
+    <div id="refListContainer"></div>
+  </div>
+
+  <div class="credit-marquee">
+    <div class="author-credit">Make by Tô Quang Vinh</div>
+  </div>
+</div>
+
+<script>
+  const drugItems = [
+  {
+    "id": "gi_aloh3",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Antacid: Al(OH)3",
+    "drugs": [
+      "Al(OH)3"
+    ],
+    "indication": "Giảm triệu chứng tăng tiết acid dạ dày (ợ nóng, ợ chua, đầy bụng, khó tiêu); GERD; Tăng phosphat huyết.",
+    "contraindication": "Giảm phosphat huyết; Viêm ruột thừa; Chảy máu tiêu hóa không rõ nguyên nhân.",
+    "adr": "Táo bón; Giảm phosphat huyết (dùng lâu dài gây nhuyễn xương, tăng tiêu xương).",
+    "examTip": "Al(OH)3 gây táo bón (ngược với Mg(OH)2 gây tiêu chảy) và có chỉ định đặc biệt là tăng phosphat huyết."
+  },
+  {
+    "id": "gi_mgoh2",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Antacid: Mg(OH)2",
+    "drugs": [
+      "Mg(OH)2"
+    ],
+    "indication": "Giảm triệu chứng tăng tiết acid dạ dày (ợ nóng, ợ chua, đầy bụng, khó tiêu).",
+    "contraindication": "Giảm phosphat huyết; Suy thận nặng (đặc biệt khi dùng liều cao, kéo dài).",
+    "adr": "Tiêu chảy thẩm thấu; Đau bụng.",
+    "examTip": "Mg(OH)2 gây tiêu chảy thẩm thấu (ngược với Al(OH)3 gây táo bón) và CCĐ ở suy thận nặng do tích lũy Mg2+."
+  },
+  {
+    "id": "gi_alpo4",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Antacid: AlPO4",
+    "drugs": [
+      "AlPO4"
+    ],
+    "indication": "Giảm triệu chứng tăng tiết acid dạ dày (ợ nóng, ợ chua, đầy bụng, khó tiêu); GERD; Phòng loét và chảy máu tiêu hóa do stress.",
+    "contraindication": "X (Không có chống chỉ định đặc hiệu ngoài 5 đối tượng chung – Cô Minh đã sửa).",
+    "adr": "Táo bón.",
+    "examTip": "AlPO4 có cột Chống chỉ định gạch dấu X theo đúng bản Cô Minh đã sửa 6.11."
+  },
+  {
+    "id": "gi_sucralfat",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Bảo vệ niêm mạc: Sucralfat",
+    "drugs": [
+      "Sucralfat"
+    ],
+    "indication": "Loét dạ dày – tá tràng lành tính; Viêm dạ dày mạn tính; Phòng loét do stress.",
+    "contraindication": "X (Không có chống chỉ định đặc hiệu ngoài 5 đối tượng chung – Cô Minh đã sửa).",
+    "adr": "Táo bón; Tiêu chảy, buồn nôn, đầy bụng, khó tiêu, đầy hơi; Dùng lâu dài có thể gây giảm phosphat huyết.",
+    "examTip": "Sucralfat có cột Chống chỉ định gạch dấu X theo đúng bản Cô Minh đã sửa 6.11."
+  },
+  {
+    "id": "gi_h2",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Kháng histamin H2",
+    "drugs": [
+      "Cimetidin",
+      "Ranitidin",
+      "Famotidin",
+      "Nizatidin"
+    ],
+    "indication": "Chứng ợ nóng, khó tiêu không do loét; Điều trị loét dạ dày – tá tràng lành tính; Điều trị duy trì / dự phòng tái phát loét lành tính; Bệnh GERD; Hội chứng Zollinger-Ellison.",
+    "contraindication": "X (Không có chống chỉ định đặc hiệu ngoài 5 đối tượng chung – Cô Minh đã sửa).",
+    "adr": "Tiêu chảy, buồn nôn, nhức đầu, buồn ngủ, mệt mỏi, đau cơ, phát ban; Ít gặp: lú lẫn, mê sảng, ảo giác, kích động.",
+    "examTip": "Kháng H2 có cột Chống chỉ định gạch dấu X theo đúng bản Cô Minh đã sửa 6.11."
+  },
+  {
+    "id": "gi_ppi",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "PPIs (Ức chế bơm proton)",
+    "drugs": [
+      "Omeprazol",
+      "Lansoprazol",
+      "Pantoprazol",
+      "Rabeprazol",
+      "Esomeprazol"
+    ],
+    "indication": "Điều trị loét dạ dày – tá tràng; Hội chứng Zollinger-Ellison; GERD; Khó tiêu do tăng tiết acid; Dự phòng và điều trị loét do NSAIDs.",
+    "contraindication": "X (Không có chống chỉ định đặc hiệu ngoài 5 đối tượng chung – Cô Minh đã sửa).",
+    "adr": "Thường gặp: nhức đầu, buồn nôn, đau bụng. Dùng lâu dài: Giảm hấp thu Ca (tăng nguy cơ gãy xương); Giảm hấp thu Fe, B12 (tăng nguy cơ thiếu máu); Tăng nguy cơ nhiễm trùng (viêm phổi, Clostridium difficile, Salmonella, Campylobacter).",
+    "examTip": "PPIs có cột Chống chỉ định gạch dấu X; nhớ 3 hệ quả dùng lâu dài: giảm Ca (gãy xương), giảm Fe/B12 (thiếu máu), tăng nhiễm trùng."
+  },
+  {
+    "id": "gi_loperamid",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Điều trị tiêu chảy: Loperamid",
+    "drugs": [
+      "Loperamid"
+    ],
+    "indication": "Tiêu chảy cấp không biến chứng; Tiêu chảy mạn tính (do viêm đại tràng).",
+    "contraindication": "Trẻ em dưới 2 tuổi; Tiêu chảy phân máu, sốt cao; Viêm đại tràng giả mạc; Viêm loét đại tràng cấp; Tắc hoặc liệt ruột (ngoài ra mẫn cảm).",
+    "adr": "Táo bón, đau bụng, buồn nôn, khô miệng, chóng mặt (bảng tổng hợp để trống → cần tự điền khi thi).",
+    "examTip": "Cột ADR của Loperamid đang để trống trong file lớp, đi thi nhớ tự ghi: táo bón, đau bụng, buồn nôn, khô miệng."
+  },
+  {
+    "id": "gi_attapulgit",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Hấp phụ độc tố: Attapulgit",
+    "drugs": [
+      "Attapulgit"
+    ],
+    "indication": "Điều trị triệu chứng tiêu chảy cấp và mạn tính sau khi đã bù nước và điện giải.",
+    "contraindication": "Không dùng trong tiêu chảy cấp ở trẻ khi chưa bù đủ nước và điện giải; Bệnh gây hẹp, tắc đường tiêu hóa (không tự ý dùng quá 2 ngày; uống cách thuốc khác 2–3 giờ).",
+    "adr": "Táo bón, đầy hơi, buồn nôn; Giảm phosphat huyết nếu dùng liều cao hoặc kéo dài.",
+    "examTip": "Cả Attapulgit và Diosmetit đều phải ghi đủ vế 'sau khi đã bù nước và điện giải' trong chỉ định."
+  },
+  {
+    "id": "gi_diosmetit",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Hấp phụ độc tố: Diosmetit",
+    "drugs": [
+      "Diosmectit (Diosmetit)"
+    ],
+    "indication": "Điều trị triệu chứng tiêu chảy cấp và mạn tính sau khi đã bù nước và điện giải.",
+    "contraindication": "Không dùng trong tiêu chảy cấp ở trẻ khi chưa bù đủ nước và điện giải; Bệnh gây hẹp, tắc đường tiêu hóa.",
+    "adr": "Táo bón (thường gặp), đầy hơi, nôn (ít gặp).",
+    "examTip": "Tương tự Attapulgit, Diosmetit dùng sau khi đã bù nước điện giải và uống cách các thuốc khác 2 giờ."
+  },
+  {
+    "id": "gi_racecadotril",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Kháng tiết dịch: Racecadotril",
+    "drugs": [
+      "Racecadotril"
+    ],
+    "indication": "Điều trị tiêu chảy cấp ở người lớn và trẻ em ≥ 3 tháng tuổi, phối hợp ORS.",
+    "contraindication": "Tiền sử phù mạch khi dùng thuốc ức chế ACE; Không dung nạp fructose di truyền, kém hấp thu glucose-galactose, thiếu hụt sucrose-isomaltase.",
+    "adr": "Ít gặp: Viêm amidan, phát ban, ban đỏ, đau (đau đầu, đau bụng).",
+    "examTip": "Racecadotril có 2 CCĐ rất đặc trưng: 'Tiền sử phù mạch khi dùng ACEi' và 'Không dung nạp fructose di truyền'."
+  },
+  {
+    "id": "gi_bisacodyl",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Nhuận tràng kích thích: Bisacodyl",
+    "drugs": [
+      "Bisacodyl"
+    ],
+    "indication": "Táo bón; Làm sạch ruột trước phẫu thuật (hoặc nội soi).",
+    "contraindication": "Tắc ruột; Viêm ruột thừa; Viêm túi thừa (đau bụng cấp chưa rõ nguyên nhân).",
+    "adr": "Đau bụng; Buồn nôn; Tiêu chảy (rối loạn điện giải, hạ kali nếu lạm dụng).",
+    "examTip": "Bisacodyl có chỉ định 'Làm sạch ruột trước phẫu thuật' và CCĐ 'Tắc ruột, viêm ruột thừa, viêm túi thừa'."
+  },
+  {
+    "id": "gi_osmotic",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Nhuận tràng thẩm thấu (Lactulose, Macrogol, Sorbitol)",
+    "drugs": [
+      "Lactulose",
+      "Macrogol",
+      "Sorbitol"
+    ],
+    "indication": "Lactulose: Táo bón; Dự phòng và điều trị bệnh não do gan. Macrogol: Táo bón. Sorbitol: Khó tiêu, táo bón.",
+    "contraindication": "Tắc ruột; Thủng đường tiêu hóa; Riêng Lactulose: Tăng galactose huyết (không dung nạp galactose).",
+    "adr": "Đầy hơi, chướng bụng, đau bụng, tiêu chảy, buồn nôn (liều cao gây mất nước và rối loạn điện giải).",
+    "examTip": "Lactulose có chỉ định đặc biệt 'Dự phòng bệnh não do gan' và CCĐ 'Tăng galactose huyết, tắc ruột, thủng đường tiêu hóa'."
+  },
+  {
+    "id": "gi_glycerin",
+    "groupCategory": "TIÊU HÓA",
+    "subgroup": "Nhuận tràng bôi trơn: Glycerin trực tràng",
+    "drugs": [
+      "Glycerin trực tràng"
+    ],
+    "indication": "Táo bón (đặc biệt táo bón vùng trực tràng, làm mềm phân trước thăm khám).",
+    "contraindication": "Tắc ruột; Đau bụng cấp không rõ nguyên nhân; Tổn thương, nứt kẽ hoặc chảy máu hậu môn – trực tràng.",
+    "adr": "Kích ứng tại chỗ vùng hậu môn – trực tràng (cảm giác rát, khó chịu, tiêu chảy nhẹ).",
+    "examTip": "Bảng tổng hợp lớp đang để trống 4 cột của Glycerin trực tràng; đi thi ghi chuẩn chỉ định táo bón và ADR kích ứng tại chỗ hậu môn – trực tràng."
+  },
+  {
+    "id": "resp_saba",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Chủ vận Beta-2 tác dụng ngắn (SABA)",
+    "drugs": [
+      "Salbutamol",
+      "Terbutalin",
+      "Fenoterol"
+    ],
+    "indication": "Cắt cơn hen; Dự phòng hen do gắng sức; COPD.",
+    "contraindication": "Bệnh tim mạch nặng chưa kiểm soát (loạn nhịp nhanh, thiếu máu cơ tim cấp); Dọa sảy thai / chuyển dạ sớm ở 3 tháng đầu–giữa thai kỳ (với đường uống/tiêm).",
+    "adr": "Tim mạch: Đánh trống ngực, nhịp tim nhanh. Thần kinh: Run cơ (đặc biệt run đầu ngón tay), nhức đầu, chóng mặt, bồn chồn/kích động. Chuyển hóa & hô hấp: Giảm kali huyết (liều cao), tăng đường huyết, co thắt phế quản nghịch lý (họng bị kích thích, ho).",
+    "examTip": "SABA dùng để CẮT CƠN HEN (khác LABA dùng DỰ PHÒNG hen kết hợp ICS)."
+  },
+  {
+    "id": "resp_laba",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Chủ vận Beta-2 tác dụng kéo dài (LABA)",
+    "drugs": [
+      "Salmeterol",
+      "Formoterol",
+      "Bambuterol"
+    ],
+    "indication": "Dự phòng hen, COPD (kết hợp với ICS: fluticason/salmeterol, budesonid/formoterol).",
+    "contraindication": "Không dùng đơn trị liệu trong hen phế quản (bắt buộc phối hợp ICS); Không dùng để cắt cơn hen cấp tính (trừ formoterol phối hợp ICS).",
+    "adr": "Tim mạch: Đánh trống ngực, nhịp tim nhanh. Thần kinh: Run cơ (đặc biệt run đầu ngón tay), nhức đầu, chóng mặt, bồn chồn/kích động. Chuyển hóa & hô hấp: Giảm kali huyết (liều cao), tăng đường huyết, co thắt phế quản nghịch lý.",
+    "examTip": "LABA có chung bộ ADR với SABA nhưng chỉ định là DỰ PHÒNG hen/COPD và bắt buộc kết hợp với ICS."
+  },
+  {
+    "id": "resp_ics",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Corticosteroid dạng hít (ICS)",
+    "drugs": [
+      "Fluticason",
+      "Budesonid"
+    ],
+    "indication": "Sử dụng hàng ngày để dự phòng hen; Viêm mũi dị ứng; Điều trị polyp mũi.",
+    "contraindication": "Điều trị ban đầu cơn hen cấp tính hoặc trạng thái hen nặng cần cấp cứu; Nhiễm lao phổi hoặc nhiễm nấm/virus đường hô hấp chưa điều trị.",
+    "adr": "ADR tại chỗ do thuốc đọng lại ở đường hô hấp trên: Khàn giọng; Nhiễm nấm Candida hầu họng; Ho.",
+    "examTip": "Bộ 3 ADR tại chỗ kinh điển của ICS: 'Khàn giọng, nhiễm nấm Candida hầu họng, ho' (khắc phục bằng súc miệng sau khi hít)."
+  },
+  {
+    "id": "resp_ocs",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Corticosteroid toàn thân (OCS)",
+    "drugs": [
+      "Prednisolon",
+      "Methylprednisolon"
+    ],
+    "indication": "Dùng ngắn ngày (5–10 ngày) trong hen nặng, COPD; Bệnh dị ứng (viêm da, viêm mũi dị ứng); Bệnh lý ngoài da (viêm da, hội chứng Stevens-Johnson).",
+    "contraindication": "Nhiễm nấm toàn thân; Nhiễm virus/lao tiến triển chưa điều trị; Đang dùng vaccin sống giảm độc lực; Loét dạ dày tiến triển.",
+    "adr": "ADR hệ thống: Hội chứng Cushing; Tăng huyết áp, giữ nước gây phù, tăng cân; Tăng đường huyết; Loét dạ dày; Loãng xương; Ức chế và suy vỏ thượng thận.",
+    "examTip": "OCS có 6 ADR hệ thống cực kỳ dễ hỏi thi: Cushing, THA/phù, tăng đường huyết, loét dạ dày, loãng xương, suy vỏ thượng thận."
+  },
+  {
+    "id": "resp_montelukast",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Kháng leucotrien: Montelukast",
+    "drugs": [
+      "Montelukast"
+    ],
+    "indication": "Dự phòng hen gắng sức và dự phòng hen về đêm; Điều trị hen; Triệu chứng viêm mũi dị ứng theo mùa ở bệnh nhân hen phế quản.",
+    "contraindication": "Không dùng để cắt cơn hen cấp tính (nếu xét ngoài 5 đối tượng chung thì không có CCĐ đặc hiệu khác → gạch X).",
+    "adr": "Đau đầu; Viêm dạ dày (đau bụng, rối loạn giấc ngủ/tâm thần).",
+    "examTip": "Montelukast chuyên dùng dự phòng hen gắng sức, hen về đêm và viêm mũi dị ứng kèm hen."
+  },
+  {
+    "id": "resp_dxm",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Thuốc giảm ho: Dextromethorphan",
+    "drugs": [
+      "Dextromethorphan"
+    ],
+    "indication": "Điều trị ho khan và ho do kích ứng.",
+    "contraindication": "Trẻ em dưới 6 tuổi; Bệnh nhân hen, suy hô hấp; Người đang điều trị thuốc ức chế monoamin oxydase (IMAO) trong vòng 2 tuần.",
+    "adr": "Mệt mỏi, chóng mặt, buồn nôn, táo bón.",
+    "examTip": "Dextromethorphan CCĐ cho trẻ < 6 tuổi, người hen/suy hô hấp và đang dùng IMAO trong vòng 2 tuần."
+  },
+  {
+    "id": "resp_guaifenesin",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Long đàm: Guaifenesin",
+    "drugs": [
+      "Guaifenesin"
+    ],
+    "indication": "Ho có đàm đặc, ứ đọng đàm.",
+    "contraindication": "Trẻ em dưới 4 tuổi (người bị rối loạn chuyển hóa porphyrin).",
+    "adr": "Buồn nôn, nôn, kích ứng đường tiêu hóa.",
+    "examTip": "Nhớ phân biệt mốc tuổi CCĐ: Dextromethorphan < 6 tuổi, còn Guaifenesin < 4 tuổi."
+  },
+  {
+    "id": "resp_nac",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Tiêu nhầy: Acetylcystein",
+    "drugs": [
+      "Acetylcystein"
+    ],
+    "indication": "Tiêu chất nhầy trong bệnh nhầy nhớt (ho có đàm đặc); Giải độc trong quá liều paracetamol.",
+    "contraindication": "X (Theo bảng Cô Minh đã sửa 6.11).",
+    "adr": "Buồn nôn, nôn, co thắt phế quản.",
+    "examTip": "Acetylcystein có 2 chỉ định lớn: Tiêu nhầy và Giải độc quá liều Paracetamol; cột CCĐ gạch dấu X theo bản Cô Minh sửa."
+  },
+  {
+    "id": "resp_bromhexin",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Tiêu nhầy: Bromhexin",
+    "drugs": [
+      "Bromhexin"
+    ],
+    "indication": "Rối loạn tiết dịch phế quản: viêm phế quản cấp tính, đợt cấp của viêm phế quản mạn tính; Bổ trợ với kháng sinh khi bị nhiễm khuẩn nặng đường hô hấp.",
+    "contraindication": "X (Theo bảng Cô Minh đã sửa 6.11).",
+    "adr": "Đau vùng thượng vị, buồn nôn; Nguy cơ ứ dịch tiết phế quản.",
+    "examTip": "Bromhexin có cột CCĐ gạch dấu X theo bản Cô Minh sửa 6.11."
+  },
+  {
+    "id": "resp_ambroxol",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Tiêu nhầy: Ambroxol",
+    "drugs": [
+      "Ambroxol"
+    ],
+    "indication": "Bệnh cấp và mạn tính ở đường hô hấp có kèm tăng tiết dịch phế quản.",
+    "contraindication": "Loét dạ dày – tá tràng tiến triển.",
+    "adr": "Ỉa chảy; Sau tiêm: ợ hơi, khó tiêu, buồn nôn, nôn.",
+    "examTip": "Khác Acetylcystein & Bromhexin gạch X, Ambroxol có CCĐ đặc hiệu là 'Loét dạ dày – tá tràng tiến triển'."
+  },
+  {
+    "id": "resp_diphen",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Kháng Histamin H1 (TH1): Diphenhydramin",
+    "drugs": [
+      "Diphenhydramin"
+    ],
+    "indication": "Viêm mũi dị ứng; Ho và cảm lạnh; Phòng và điều trị say tàu xe.",
+    "contraindication": "Trẻ sơ sinh và trẻ sinh non; Phụ nữ đang cho con bú; Dùng gây tê tại chỗ (tiêm) (người đang cơn hen cấp).",
+    "adr": "Buồn ngủ, mệt mỏi, chóng mặt, mất phối hợp động tác và tác dụng kháng Muscarin nhẹ (khô miệng, bí tiểu).",
+    "examTip": "Diphenhydramin có chỉ định đặc trưng 'Phòng và điều trị say tàu xe' và gây buồn ngủ + tác dụng kháng Muscarin."
+  },
+  {
+    "id": "resp_clorphen",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Kháng Histamin H1 (TH1): Clorpheniramin",
+    "drugs": [
+      "Clorpheniramin"
+    ],
+    "indication": "Viêm mũi dị ứng theo mùa hoặc quanh năm, mày đay, dị ứng thuốc hoặc thức ăn; Giảm ngứa do thủy đậu.",
+    "contraindication": "Trẻ sơ sinh và trẻ sinh non; Sử dụng thuốc IMAO trong vòng 14 ngày (người bệnh đang cơn hen cấp, hẹp môn vị).",
+    "adr": "Buồn ngủ, mệt mỏi, chóng mặt, mất phối hợp động tác và tác dụng kháng Muscarin nhẹ (khô miệng).",
+    "examTip": "Clorpheniramin có chỉ định 'Giảm ngứa do thủy đậu' và CCĐ dùng chung IMAO trong vòng 14 ngày."
+  },
+  {
+    "id": "resp_h1_gen2",
+    "groupCategory": "HÔ HẤP",
+    "subgroup": "Kháng Histamin H1 (TH2): Fexofenadin, Loratadin, Cetirizin",
+    "drugs": [
+      "Fexofenadin",
+      "Loratadin",
+      "Cetirizin"
+    ],
+    "indication": "Điều trị triệu chứng trong viêm mũi dị ứng theo mùa, mày đay, mày đay mạn tính vô căn.",
+    "contraindication": "X (Không có chống chỉ định đặc hiệu ngoài 5 đối tượng chung – Cô Minh đã sửa 6.11).",
+    "adr": "Fexofenadin: Đau đầu, chóng mặt, buồn nôn, nôn, ỉa chảy, nhiễm trùng đường hô hấp. Loratadin: Chóng mặt, buồn ngủ, khô miệng, tăng vận động. Cetirizin: Ngủ gà, chóng mặt, nhức đầu, viêm họng, khô miệng.",
+    "examTip": "Cả 3 thuốc kháng H1 thế hệ 2 (Fexofenadin, Loratadin, Cetirizin) đều gạch dấu X ở cột CCĐ."
+  },
+  {
+    "id": "cns_opioid",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Giảm đau Opioid",
+    "drugs": [
+      "Morphin",
+      "Methadon",
+      "Fentanyl",
+      "Codein",
+      "Tramadol"
+    ],
+    "indication": "Giảm đau từ vừa đến nặng: nhồi máu cơ tim, đau cấp sau phẫu thuật, đau mạn tính do ung thư. Riêng Codein (>12 tuổi): giảm đau cấp mức độ trung bình, điều trị triệu chứng ho khan và tiêu chảy cấp.",
+    "contraindication": "Suy hô hấp nặng, hen phế quản cấp/nặng; Chấn thương sọ não, tăng áp lực nội sọ; Tắc ruột, liệt ruột (Codein CCĐ cho trẻ < 12 tuổi, trẻ < 18 tuổi vừa cắt amidan hoặc nạo V.A).",
+    "adr": "Hô hấp: Suy hô hấp. Tiêu hóa: Táo bón, buồn nôn, nôn. Thần kinh: Buồn ngủ, lơ mơ, chóng mặt, sảng khoái; Dùng lâu dài gây dung nạp, lệ thuộc và nghiện thuốc.",
+    "examTip": "Opioid có 3 nhóm CCĐ cực quan trọng: Suy hô hấp/hen nặng, Chấn thương sọ não/tăng áp lực nội sọ, Tắc/liệt ruột."
+  },
+  {
+    "id": "cns_nsaids",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Giảm đau, kháng viêm NSAIDs",
+    "drugs": [
+      "Aspirin",
+      "Ibuprofen",
+      "Diclofenac",
+      "Indomethacin",
+      "Naproxen",
+      "Piroxicam",
+      "Meloxicam",
+      "Celecoxib",
+      "Etoricoxib"
+    ],
+    "indication": "Giảm đau mức độ nhẹ đến trung bình; Chống viêm trong các bệnh lý mô mềm và cơ xương khớp; Hạ sốt; Phòng ngừa kết tập tiểu cầu liều thấp (Aspirin); Đóng ống động mạch còn tồn tại ở trẻ sơ sinh (Indomethacin).",
+    "contraindication": "Loét dạ dày – tá tràng tiến triển; Người có nguy cơ xuất huyết hoặc đang dùng thuốc chống đông; Người bị hen; Trẻ em nhiễm virus (nguy cơ hội chứng Reye khi dùng Aspirin); Suy tim sung huyết độ III–IV theo NYHA; Riêng ức chế chọn lọc COX-2 (Celecoxib, Etoricoxib): thiếu máu cơ tim cục bộ, bệnh mạch máu ngoại biên và bệnh lý mạch máu não.",
+    "adr": "Dạ dày: Kích ứng, viêm loét dạ dày. Tiểu cầu: Kéo dài thời gian chảy máu. Thận: Giữ natri và nước, nguy cơ suy thận. Tim mạch: Gây phù, tăng huyết áp; Ức chế chọn lọc COX-2 làm tăng nguy cơ nhồi máu cơ tim, đột quỵ và hình thành huyết khối. Hô hấp: Co thắt phế quản.",
+    "examTip": "Nhớ phân biệt CCĐ/ADR riêng của Aspirin (hội chứng Reye ở trẻ nhiễm virus, chống kết tập tiểu cầu), Indomethacin (đóng ống động mạch) và COX-2 (nhồi máu cơ tim, đột quỵ)."
+  },
+  {
+    "id": "cns_para",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Giảm đau, hạ sốt: Paracetamol",
+    "drugs": [
+      "Paracetamol"
+    ],
+    "indication": "Điều trị các triệu chứng đau đầu, đau răng, đau lưng, đau cơ, đau khớp...; Giảm triệu chứng đau do viêm khớp không nghiêm trọng; Hạ sốt.",
+    "contraindication": "Bệnh nhân thiếu hụt enzym G6PD (ngoài ra mẫn cảm và suy gan nặng đã được GV đánh dấu loại trừ trên bảng tổng hợp).",
+    "adr": "Da bị phát ban, buồn nôn, nôn, loạn tạo máu, thiếu máu (quá liều gây hoại tử tế bào gan cấp tính).",
+    "examTip": "Trong bảng Cô Dung sửa, mẫn cảm và suy gan nặng thuộc nhóm loại trừ nên CCĐ đặc hiệu cần nhớ nhất của Paracetamol là 'Thiếu hụt G6PD'."
+  },
+  {
+    "id": "cns_bzds",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Thuốc ngủ BZDs",
+    "drugs": [
+      "Estazolam",
+      "Flurazepam",
+      "Triazolam",
+      "Quazepam"
+    ],
+    "indication": "Điều trị chứng mất ngủ ngắn hạn (< 3 tuần, không nên dùng thuốc kéo dài).",
+    "contraindication": "Suy hô hấp, suy giảm chức năng phổi; Bệnh nhược cơ; Ngừng thở khi ngủ; Trạng thái hoảng sợ hoặc ám ảnh, loạn thần mạn tính; Dùng đơn độc để điều trị trầm cảm hoặc lo âu liên quan đến trầm cảm.",
+    "adr": "Chóng mặt, buồn nôn, mất thăng bằng, ngủ gật, mất điều hòa vận động, té ngã.",
+    "examTip": "BZDs điều trị mất ngủ < 3 tuần; nhớ 3 CCĐ kinh điển: Suy hô hấp, Nhược cơ, Ngừng thở khi ngủ."
+  },
+  {
+    "id": "cns_zdrugs",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Thuốc ngủ Z-drugs",
+    "drugs": [
+      "Zolpidem",
+      "Zaleplon",
+      "Zopiclon",
+      "Eszopiclon"
+    ],
+    "indication": "Điều trị chứng mất ngủ ngắn hạn (< 4–5 tuần; < 6 tháng với eszopiclon).",
+    "contraindication": "Bệnh nhân có chứng ngừng thở khi ngủ; Suy hô hấp cấp; Bệnh nhược cơ; Loạn thần; Trẻ em < 18 tuổi (ngoài ra suy gan, PNCT, CCB).",
+    "adr": "Chóng mặt, ngủ gật, nhức đầu, mất trí nhớ thuận chiều, khó chịu dạ dày – ruột.",
+    "examTip": "Z-drugs có ADR rất đặc trưng là 'mất trí nhớ thuận chiều' và CCĐ 'trẻ em < 18 tuổi, ngừng thở khi ngủ, suy hô hấp cấp, nhược cơ'."
+  },
+  {
+    "id": "cns_ssris",
+    "groupCategory": "THẦN KINH",
+    "subgroup": "Thuốc chống trầm cảm SSRIs",
+    "drugs": [
+      "Fluoxetin",
+      "Sertralin",
+      "Paroxetin",
+      "Fluvoxamin"
+    ],
+    "indication": "Trầm cảm; Rối loạn ám ảnh cưỡng chế (OCD – fluvoxamin); Rối loạn hoảng sợ; Rối loạn stress sau sang chấn (PTSD); Rối loạn khí sắc tiền kinh nguyệt; Chứng cuồng ăn, ăn vô độ (fluoxetin).",
+    "contraindication": "Sử dụng chung với thuốc ức chế MAO (IMAO) do nguy cơ hội chứng serotonin (ngoài ra mẫn cảm).",
+    "adr": "Hệ tiêu hóa: Buồn nôn, tiêu chảy. Hệ thần kinh: Mất ngủ, đau đầu, hoa mắt, chóng mặt.",
+    "examTip": "SSRIs có CCĐ đắt giá nhất là 'Dùng chung với thuốc IMAO (gây hội chứng serotonin)'."
+  },
+  {
+    "id": "dm_insulin",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Insulin và Analogue (Nhanh, Ngắn, Trung bình, Kéo dài)",
+    "drugs": [
+      "Insulin Lispro",
+      "Insulin Aspart",
+      "Insulin Glulisin",
+      "Insulin Regular",
+      "Insulin NPH",
+      "Insulin Glargin",
+      "Insulin Detemir",
+      "Insulin Degludec"
+    ],
+    "indication": "ĐTĐ type 1 và type 2; Nhiễm toan ceton; Phụ nữ có thai; HbA1C > 9%, glucose huyết đói > 15,0 mmol/lít.",
+    "contraindication": "Hạ đường huyết đang diễn ra (nếu xét ngoài 5 đối tượng chung thì không có CCĐ đặc hiệu khác → gạch X).",
+    "adr": "Hạ đường huyết quá mức; Loạn dưỡng mỡ tại chỗ tiêm; Tăng cân; Dị ứng.",
+    "examTip": "Cột ADR tránh chỉ ghi 'dị ứng' (bị loại trừ); nên ghi đủ: Hạ đường huyết quá mức, loạn dưỡng mỡ, tăng cân."
+  },
+  {
+    "id": "dm_dpp4",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Thuốc ức chế DPP-4",
+    "drugs": [
+      "Sitagliptin",
+      "Vildagliptin",
+      "Saxagliptin",
+      "Linagliptin"
+    ],
+    "indication": "Điều trị ĐTĐ type 2.",
+    "contraindication": "Nhiễm toan ceton (và ĐTĐ type 1).",
+    "adr": "Nhiễm trùng đường hô hấp trên; Viêm mũi hầu; Nhiễm trùng tiểu.",
+    "examTip": "Linagliptin thải trừ chủ yếu qua mật/phân nên không cần chỉnh liều ở bệnh nhân suy thận nặng."
+  },
+  {
+    "id": "dm_glp1",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Thuốc đồng vận GLP-1",
+    "drugs": [
+      "Liraglutide"
+    ],
+    "indication": "ĐTĐ type 2; Thừa cân, béo phì.",
+    "contraindication": "Tiền sử ung thư biểu mô tuyến giáp thể tủy (MTC) hoặc hội chứng đa u tuyến nội tiết type 2 (MEN 2); Kiểm soát cân nặng ở phụ nữ mang thai.",
+    "adr": "Rối loạn tiêu hóa thường gặp: buồn nôn, nôn, tiêu chảy, đau đầu, khó tiêu, hạ đường huyết, chán ăn.",
+    "examTip": "CCĐ đắt giá nhất để ghi điểm: Tiền sử ung thư biểu mô tuyến giáp thể tủy hoặc hội chứng MEN 2."
+  },
+  {
+    "id": "dm_su2",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Sulfonylurea thế hệ II",
+    "drugs": [
+      "Glyburid",
+      "Gliclazid",
+      "Glimepirid"
+    ],
+    "indication": "Điều trị ĐTĐ type 2.",
+    "contraindication": "ĐTĐ type 1 (và nhiễm toan ceton; bảng tổng hợp ghi thêm suy gan nặng, suy thận nặng, PNCT & CCB nhưng khi thi cần né 5 đối tượng chung).",
+    "adr": "Hạ đường huyết quá mức, tăng cân, buồn nôn, rối loạn tiêu hóa / đau bụng / chóng mặt.",
+    "examTip": "Khi đi thi cột CCĐ của SU II nhớ ghi 'ĐTĐ type 1, nhiễm toan ceton' thay vì chỉ viết 'suy gan, suy thận, PNCT'."
+  },
+  {
+    "id": "dm_metformin",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Biguanid",
+    "drugs": [
+      "Metformin"
+    ],
+    "indication": "Điều trị ĐTĐ type 2.",
+    "contraindication": "ĐTĐ type 1; Tình trạng nhiễm toan chuyển hóa cấp/mạn, thiếu oxy mô (bảng tổng hợp ghi thêm suy gan, suy thận, PNCT, CCB).",
+    "adr": "Tiêu chảy, buồn nôn, đau bụng, chán ăn; Giảm hấp thu vitamin B12; Nhiễm toan acid lactic.",
+    "examTip": "2 ADR kinh điển nhất của Metformin là 'giảm hấp thu vitamin B12' và 'nhiễm toan acid lactic'."
+  },
+  {
+    "id": "dm_acarbose",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Ức chế α-glucosidase",
+    "drugs": [
+      "Acarbose"
+    ],
+    "indication": "Điều trị ĐTĐ type 2; Dự phòng tiến triển thành ĐTĐ type 2 ở người tiền đái tháo đường (IGT); Kiểm soát và giảm đỉnh đường huyết sau ăn.",
+    "contraindication": "Bệnh lý đường ruột mạn tính; Viêm loét đại tràng, tắc ruột; ĐTĐ type 1; ĐTĐ nhiễm toan ceton (ngoài ra có suy gan, suy thận nặng, PNCT, CCB).",
+    "adr": "Đầy hơi, chướng bụng; Tiêu chảy, đau bụng.",
+    "examTip": "Cột CCĐ ghi 'Bệnh lý đường ruột mạn tính, viêm loét đại tràng, tắc ruột, ĐTĐ type 1' là ăn trọn điểm."
+  },
+  {
+    "id": "dm_sglt2",
+    "groupCategory": "ĐÁI THÁO ĐƯỜNG",
+    "subgroup": "Thuốc ức chế kênh SGLT2",
+    "drugs": [
+      "Dapagliflozin",
+      "Empagliflozin"
+    ],
+    "indication": "ĐTĐ type 2; Sử dụng trên bệnh nhân tim mạch (Dapagliflozin).",
+    "contraindication": "ĐTĐ type 1 (và nhiễm toan ceton).",
+    "adr": "Nhiễm trùng đường tiết niệu; Mất nước (giảm thể tích tuần hoàn).",
+    "examTip": "Thải glucose qua nước tiểu gây 2 ADR đặc trưng: nhiễm trùng tiểu và mất nước."
+  },
+  {
+    "id": "ab_pen_narrow",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Penicillin phổ hẹp",
+    "drugs": [
+      "Penicillin G",
+      "Benzathin penicillin"
+    ],
+    "indication": "Phổ hẹp: vi khuẩn Gram (+), vi khuẩn kỵ khí; Điều trị giang mai.",
+    "contraindication": "Dị ứng/mẫn cảm với kháng sinh penicillin (nếu xét ngoài 5 đối tượng chung thì không có CCĐ đặc hiệu khác).",
+    "adr": "Dị ứng toàn thân, sốc phản vệ; Rối loạn tiêu hóa; Tổn thương thận; Độc tính thần kinh trung ương (co giật kiểu động kinh).",
+    "examTip": "Penicillin G & Benzathin penicillin đặc trưng bởi chỉ định 'Điều trị giang mai' và phổ hẹp Gram (+), kỵ khí."
+  },
+  {
+    "id": "ab_pen_broad",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Aminopenicillin (Phổ trung bình)",
+    "drugs": [
+      "Ampicillin",
+      "Amoxicillin"
+    ],
+    "indication": "Phổ trung bình: vi khuẩn Gram (+), mở rộng phổ sang vi khuẩn Gram (-); Nhiễm khuẩn đường tiết niệu, tiêu hóa.",
+    "contraindication": "Dị ứng/mẫn cảm với kháng sinh penicillin (tăng bạch cầu đơn nhân nhiễm khuẩn dễ phát ban).",
+    "adr": "Rối loạn tiêu hóa (tiêu chảy, buồn nôn); Tổn thương thận; Độc tính thần kinh trung ương (co giật kiểu động kinh); Sốc phản vệ.",
+    "examTip": "Tránh chỉ viết 'dị ứng' ở cột ADR; hãy ghi 'rối loạn tiêu hóa, tổn thương thận, co giật liều cao'."
+  },
+  {
+    "id": "ab_pen_pseudo",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Penicillin kháng trực khuẩn mủ xanh",
+    "drugs": [
+      "Ticarcillin",
+      "Piperacillin"
+    ],
+    "indication": "Phổ rộng: vi khuẩn Gram (+), Gram (-), đặc biệt trực khuẩn mủ xanh (Pseudomonas aeruginosa).",
+    "contraindication": "Dị ứng/mẫn cảm với kháng sinh penicillin.",
+    "adr": "Rối loạn tiêu hóa; Tổn thương thận; Độc tính thần kinh trung ương (co giật kiểu động kinh); Sốc phản vệ.",
+    "examTip": "Từ khóa bắt buộc trong phổ của Ticarcillin & Piperacillin là 'trực khuẩn mủ xanh'."
+  },
+  {
+    "id": "ab_ceph1",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Cephalosporin thế hệ 1",
+    "drugs": [
+      "Cephadroxil",
+      "Cephalexin",
+      "Cefazolin"
+    ],
+    "indication": "Vi khuẩn Gram (+), kỵ khí, một số vi khuẩn Gram (-).",
+    "contraindication": "Mẫn cảm với thuốc nhóm Cephalosporin (nếu không còn CCĐ khác ngoài mẫn cảm thì gạch X theo quy chế).",
+    "adr": "Tăng eosinophil, buồn nôn, ói mửa, tiêu chảy, đau bụng, viêm tĩnh mạch, độc thận (phát ban).",
+    "examTip": "Thế hệ 1 mạnh nhất trên Gram (+) so với thế hệ 2 và 3."
+  },
+  {
+    "id": "ab_ceph2",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Cephalosporin thế hệ 2",
+    "drugs": [
+      "Cefaclor",
+      "Cefuroxim"
+    ],
+    "indication": "Phổ trung bình: vi khuẩn Gram (+) yếu hơn thế hệ 1, mở rộng phổ sang vi khuẩn Gram (-).",
+    "contraindication": "Mẫn cảm với thuốc nhóm Cephalosporin.",
+    "adr": "Tăng eosinophil, buồn nôn, ói mửa, tiêu chảy, đau bụng, viêm tĩnh mạch, độc thận (phát ban).",
+    "examTip": "Nhớ cấu trúc phổ TH2: 'Gram (+) yếu hơn thế hệ 1, mở rộng phổ sang Gram (-)'."
+  },
+  {
+    "id": "ab_ceph3",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Cephalosporin thế hệ 3",
+    "drugs": [
+      "Cefpodoxim",
+      "Cefixim",
+      "Cefdinir",
+      "Ceftriaxon",
+      "Cefotaxim",
+      "Ceftazidim",
+      "Cefoperazon"
+    ],
+    "indication": "Phổ rộng trên vi khuẩn Gram (-), vi khuẩn Gram (+) yếu hơn thế hệ 1 và 2, vi khuẩn kỵ khí (Ceftazidim, Cefoperazon mạnh trên trực khuẩn mủ xanh).",
+    "contraindication": "Mẫn cảm với thuốc nhóm Cephalosporin (Ceftriaxon CCĐ ở trẻ sơ sinh tăng bilirubin máu/dùng calci IV).",
+    "adr": "Buồn nôn, ói mửa, tiêu chảy, đau bụng, viêm tĩnh mạch, độc thận, tăng eosinophil. Riêng Cefoperazon: giảm prothrombin máu, phản ứng giống disulfiram khi uống rượu.",
+    "examTip": "Gặp Cefoperazon nhớ ngay 2 ADR đặc trưng: 'giảm prothrombin máu' và 'phản ứng giống disulfiram khi uống rượu'."
+  },
+  {
+    "id": "ab_ceph4_5",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Cephalosporin thế hệ 4 & thế hệ 5",
+    "drugs": [
+      "Cefepim",
+      "Ceftaroline"
+    ],
+    "indication": "Cefepim (TH4): Vi khuẩn Gram (-), trực khuẩn mủ xanh. Ceftaroline (TH5): MRSA (tụ cầu vàng kháng methicillin).",
+    "contraindication": "Mẫn cảm với thuốc nhóm Cephalosporin.",
+    "adr": "Buồn nôn, tiêu chảy, đau bụng, viêm tĩnh mạch, độc thận. Riêng Cefepim: Nguy cơ co giật, độc thần kinh.",
+    "examTip": "Phân biệt rõ: Cefepim (TH4) trị trực khuẩn mủ xanh + ADR co giật; Ceftaroline (TH5) trị MRSA."
+  },
+  {
+    "id": "ab_carbapenem",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Carbapenem",
+    "drugs": [
+      "Imipenem",
+      "Meropenem",
+      "Doripenem",
+      "Ertapenem"
+    ],
+    "indication": "Phổ rất rộng: Vi khuẩn Gram (+), Gram (-), kỵ khí.",
+    "contraindication": "Quá mẫn với carbapenem; Tiền sử phản ứng phản vệ khi dùng beta-lactam. Riêng Ertapenem: quá mẫn với thuốc gây tê loại amid (khi pha lidocain tiêm bắp).",
+    "adr": "Buồn nôn, ói mửa, tiêu chảy, phản ứng tại chỗ tiêm (hay gặp ở Imipenem); Imipenem: Nguy cơ động kinh (đặc biệt ở bệnh nhân suy thận; Meropenem, Doripenem, Ertapenem ít gây động kinh hơn).",
+    "examTip": "Imipenem gây động kinh ở bệnh nhân suy thận; Ertapenem CCĐ người dị ứng thuốc tê loại amid."
+  },
+  {
+    "id": "ab_monobactam",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Betalactam – Monobactam",
+    "drugs": [
+      "Aztreonam"
+    ],
+    "indication": "Dùng cho bệnh nhân dị ứng penicillin; Chỉ tác động trên vi khuẩn Gram (-).",
+    "contraindication": "Người có tiền sử dị ứng với Aztreonam (không dị ứng chéo với penicillin).",
+    "adr": "Phản ứng tại chỗ tiêm, tiêu chảy, buồn nôn, nôn; Viêm tĩnh mạch (do hình thành cục máu đông); Giảm chức năng gan.",
+    "examTip": "Aztreonam chỉ diệt vi khuẩn Gram (-) và an toàn cho người dị ứng Penicillin."
+  },
+  {
+    "id": "ab_macrolid_ery_spi",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Macrolid (Erythromycin, Spiramycin)",
+    "drugs": [
+      "Erythromycin",
+      "Spiramycin"
+    ],
+    "indication": "Erythromycin: Cầu khuẩn Gram (+) (Streptococcus, Staphylococcus), trực khuẩn Gram (+) (bạch hầu, ho gà), VK không điển hình (Mycoplasma, Chlamydia), Campylobacter jejuni. Spiramycin: Cầu khuẩn Gram (+) thay thế khi dị ứng Penicillin, ký sinh trùng Toxoplasma gondii.",
+    "contraindication": "Quá mẫn với erythromycin / spiramycin hoặc các macrolid khác (Erythromycin CCĐ dùng chung thuốc kéo dài QT như terfenadin, cisaprid).",
+    "adr": "Erythromycin: Rối loạn tiêu hóa nặng nhất nhóm (đau bụng, buồn nôn, nôn, tiêu chảy do kích thích nhu động ruột), tăng men gan, vàng da ứ mật, điếc hồi phục liều cao, kéo dài khoảng QT, xoắn đỉnh. Spiramycin: Buồn nôn, nôn, tiêu chảy, khó tiêu, viêm kết tràng.",
+    "examTip": "Spiramycin có chỉ định đặc trưng là ký sinh trùng Toxoplasma gondii (an toàn cho PNCT); Erythromycin gây rối loạn tiêu hóa nặng nhất nhóm và kéo dài QT."
+  },
+  {
+    "id": "ab_macrolid_cla_azi",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Macrolid (Clarithromycin, Azithromycin)",
+    "drugs": [
+      "Clarithromycin",
+      "Azithromycin"
+    ],
+    "indication": "Clarithromycin: Nhiễm khuẩn hô hấp & mô mềm, VK không điển hình (Mycoplasma, Chlamydia, Legionella, H. influenzae), phối hợp tiệt trừ H. pylori, điều trị MAC. Azithromycin: Nhiễm khuẩn hô hấp, VK không điển hình (mạnh hơn Erythromycin trên H. influenzae), bệnh lây truyền qua đường tình dục (lậu, Chlamydia sinh dục).",
+    "contraindication": "Quá mẫn với kháng sinh nhóm macrolid.",
+    "adr": "Thường gặp: Rối loạn tiêu hóa (buồn nôn, đau bụng, khó tiêu, tiêu chảy), nhức đầu, rối loạn vị giác. Ít gặp/Nặng (Azithromycin): Rối loạn chức năng gan, tăng bilirubin, viêm đại tràng màng giả, điếc thần kinh giác quan (liều cao).",
+    "examTip": "Clarithromycin nhớ 'tiệt trừ H. pylori và MAC'; Azithromycin nhớ 'bệnh lây qua đường tình dục (Chlamydia, lậu) và mạnh trên H. influenzae'."
+  },
+  {
+    "id": "ab_ag_pseudo",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Aminoglycosid (Gentamicin, Tobramycin, Amikacin)",
+    "drugs": [
+      "Gentamicin",
+      "Tobramycin",
+      "Amikacin"
+    ],
+    "indication": "Staphylococci (tụ cầu), Enterobacter (vi khuẩn đường ruột), Pseudomonas aeruginosa (trực khuẩn mủ xanh). Riêng Amikacin có thêm Mycobacterium tuberculosis (vi khuẩn lao).",
+    "contraindication": "Người bị nhược cơ hoặc yếu cơ; Gentamicin: thủng màng nhĩ, hội chứng Parkinson (ngoài ra quá mẫn với aminoglycosid).",
+    "adr": "Độc tính trên thận (suy giảm chức năng thận) và độc tính trên tai/thính giác không hồi phục (chóng mặt, mất điều hòa vận động); Buồn nôn, nôn, tiêu chảy.",
+    "examTip": "CCĐ đắt giá của Aminoglycosid ngoài mẫn cảm: 'Bệnh nhược cơ' (và thủng màng nhĩ, Parkinson với Gentamicin)."
+  },
+  {
+    "id": "ab_ag_tb_gi",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Aminoglycosid (Streptomycin, Neomycin, Kanamycin)",
+    "drugs": [
+      "Streptomycin",
+      "Neomycin",
+      "Kanamycin"
+    ],
+    "indication": "Streptomycin & Kanamycin: Staphylococci (tụ cầu), Enterobacter (VK đường ruột), Mycobacterium tuberculosis (vi khuẩn lao). Neomycin: Staphylococci, Enterobacteria (dùng tại chỗ/đường ruột).",
+    "contraindication": "Streptomycin: Nhược cơ. Neomycin: Tắc ruột, viêm – loét đường tiêu hóa, nhược cơ, trẻ sơ sinh < 1 tuổi. Kanamycin: Tắc ruột, không dùng dài ngày.",
+    "adr": "Độc trên tai/tiền đình (Streptomycin gây độc tiền đình, viêm dây thần kinh thị giác, dị cảm quanh miệng) và độc trên thận; Neomycin uống kéo dài gây kém hấp thu, bội nhiễm; Kanamycin gây giảm vitamin K (chảy máu) và giảm vitamin B.",
+    "examTip": "Neomycin và Kanamycin có CCĐ 'Tắc ruột' vì thường dùng đường uống tại chỗ ở ruột."
+  },
+  {
+    "id": "ab_fq_1_2",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Fluoroquinolon thế hệ 1 & thế hệ 2",
+    "drugs": [
+      "Acid nalidixic",
+      "Ofloxacin",
+      "Norfloxacin",
+      "Ciprofloxacin"
+    ],
+    "indication": "Acid nalidixic (TH1): Vi khuẩn Gram (-) đường tiết niệu (E. coli, Klebsiella, Proteus), ít/không hiệu quả trên Gram (+). TH2 (Ofloxacin, Norfloxacin, Ciprofloxacin): Gram (-) (N. gonorrhoeae, H. influenzae, Legionella, P. aeruginosa yếu–trung bình), một số Gram (+) (MSSA), VK không điển hình (Mycoplasma, Chlamydia).",
+    "contraindication": "Acid nalidixic: Suy thận nặng, rối loạn tạo máu (thiếu máu), động kinh, tăng áp lực nội sọ, trẻ < 3 tháng tuổi. Ofloxacin: Tiền sử rối loạn gân cơ do quinolon, động kinh, thiếu G6PD. Norfloxacin: Tiền sử viêm/đứt gân do quinolon. Ciprofloxacin: Đang điều trị với tizanidin (và tiền sử bệnh gân cơ).",
+    "adr": "Buồn nôn, tiêu chảy, đau đầu, chóng mặt, nhạy cảm ánh sáng (và nguy cơ viêm/đứt gân).",
+    "examTip": "Ciprofloxacin có CCĐ đặc biệt là 'dùng chung tizanidin'; Ofloxacin có thêm 'động kinh, thiếu G6PD'."
+  },
+  {
+    "id": "ab_fq_3_4",
+    "groupCategory": "KHÁNG SINH",
+    "subgroup": "Fluoroquinolon thế hệ 3 & thế hệ 4 (Quinolon hô hấp)",
+    "drugs": [
+      "Levofloxacin",
+      "Moxifloxacin"
+    ],
+    "indication": "Levofloxacin (TH3): Gram (-) tương tự TH2 + tăng tác dụng trên Gram (+) (S. pneumoniae, MSSA, S. pyogenes) + VK không điển hình. Moxifloxacin (TH4): Tác dụng tốt trên Gram (-), Gram (+), vi khuẩn kỵ khí (Bacteroides fragilis...) và VK không điển hình.",
+    "contraindication": "Người có tiền sử bệnh ở gân do fluoroquinolon; Trẻ em < 18 tuổi; Phụ nữ mang thai, cho con bú; Người bệnh động kinh (Levofloxacin).",
+    "adr": "Buồn nôn, nôn, tiêu chảy, đau đầu, chóng mặt, kéo dài khoảng QT.",
+    "examTip": "TH3 & TH4 có thêm ADR 'kéo dài khoảng QT'; TH4 (Moxifloxacin) mở rộng thêm phổ 'vi khuẩn kỵ khí'."
+  },
+  {
+    "id": "htn_tzd",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "Lợi tiểu Thiazid / TZD",
+    "drugs": [
+      "Hydroclorothiazid",
+      "Clorothiazid",
+      "Indapamide"
+    ],
+    "indication": "Tăng huyết áp; Phù (suy tim sung huyết, xơ gan, suy thận mạn); Dự phòng sỏi calci/thận, loãng xương.",
+    "contraindication": "Giảm kali huyết; Dùng chung thuốc làm giảm kali.",
+    "adr": "↓ K+ huyết (hạ kali huyết); ↑ acid uric huyết; ↑ glucose huyết; ↑ lipid huyết; Nhiễm kiềm chuyển hóa.",
+    "examTip": "Nhớ bộ tứ rối loạn chuyển hóa – điện giải của TZD: Giảm K+, Tăng Acid uric, Tăng Glucose, Tăng Lipid."
+  },
+  {
+    "id": "htn_loop",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "Lợi tiểu quai",
+    "drugs": [
+      "Furosemid"
+    ],
+    "indication": "Phù do suy tim, xơ gan hoặc bệnh thận; Hỗ trợ điều trị phù phổi cấp; Tăng huyết áp; Điều trị thiểu niệu trong suy thận cấp hoặc mạn.",
+    "contraindication": "Giảm thể tích máu, mất nước; Hạ kali huyết nặng, hạ natri huyết nặng; Tình trạng tiền hôn mê gan, hôn mê gan kèm xơ gan.",
+    "adr": "Giảm thể tích máu (khi dùng liều cao), hạ huyết áp tư thế; Mất cân bằng nước và điện giải (↓ K+, ↓ Na+, ↓ Mg2+, ↓ Ca2+, ↓ Cl-, nhiễm kiềm chuyển hóa); Bệnh thận ở trẻ sơ sinh.",
+    "examTip": "Khác TZD giữ calci, Furosemid làm GIẢM calci huyết (↓ Ca2+) và CCĐ trong tiền hôn mê gan/hôn mê gan."
+  },
+  {
+    "id": "htn_spiro",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "Lợi tiểu giữ Kali – Đối kháng Aldosteron",
+    "drugs": [
+      "Spironolacton"
+    ],
+    "indication": "Phù do xơ gan, hội chứng thận hư; Tăng huyết áp nguyên phát; Điều trị suy tim mạn tính; Chẩn đoán và điều trị cường aldosteron tiên phát.",
+    "contraindication": "Suy thận cấp, suy thận nặng, vô niệu; Tăng kali huyết; Bệnh Addison; Phối hợp với các thuốc lợi tiểu giữ kali khác.",
+    "adr": "Tăng kali huyết, tổn thương thận cấp; Tăng prolactin, vú to ở đàn ông, chảy sữa nhiều; Ngủ gà, lú lẫn; Co thắt cơ.",
+    "examTip": "ADR nội tiết đặc trưng chỉ có ở Spironolacton (không có ở Amilorid): 'vú to ở đàn ông, tăng prolactin, chảy sữa nhiều'."
+  },
+  {
+    "id": "htn_amilorid",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "Lợi tiểu giữ Kali – Chẹn kênh Na+ (ENaC)",
+    "drugs": [
+      "Amilorid"
+    ],
+    "indication": "Phù, xơ gan cổ trướng; Tăng huyết áp.",
+    "contraindication": "Tăng kali huyết (nồng độ kali > 5,5 mmol/lít); Vô niệu, suy thận cấp hoặc mạn, có bệnh thận do đái tháo đường.",
+    "adr": "↑ K+ huyết, ↓ clo huyết; Chuột rút; Ăn không ngon, mệt mỏi, đau đầu, chóng mặt; Buồn nôn, nôn, ỉa chảy, bụng trướng.",
+    "examTip": "CCĐ mốc cụ thể trong bảng: 'Tăng kali huyết khi K+ > 5,5 mmol/lít, vô niệu, bệnh thận do ĐTĐ'."
+  },
+  {
+    "id": "htn_bb",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "Beta-Blockers",
+    "drugs": [
+      "Bisoprolol",
+      "Metoprolol",
+      "Carvedilol",
+      "Labetalol",
+      "Propranolol",
+      "Esmolol"
+    ],
+    "indication": "Tăng huyết áp; Đau thắt ngực; Giảm nhịp tim (loạn nhịp nhanh); Suy tim mạn tính còn bù (Bisoprolol, Metoprolol, Carvedilol).",
+    "contraindication": "Hen suyễn; Suy tim nặng (mất bù); Chậm nhịp xoang, nghẽn dẫn truyền (block nhĩ-thất).",
+    "adr": "Co thắt phế quản; Chậm nhịp tim; Che giấu tình trạng hạ đường huyết; Tăng lipid huyết.",
+    "examTip": "Bộ 3 CCĐ kinh điển của Beta-blocker: 'Hen suyễn, suy tim nặng, chậm nhịp xoang / nghẽn dẫn truyền'."
+  },
+  {
+    "id": "htn_ccb_dhp",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "CCB – nhóm DHP",
+    "drugs": [
+      "Amlodipin",
+      "Nifedipin",
+      "Nicardipin",
+      "Nimodipin"
+    ],
+    "indication": "Amlodipin, Nifedipin, Nicardipin: Tăng huyết áp, đau thắt ngực. Riêng Nimodipin: Phòng ngừa thiếu máu não muộn sau xuất huyết dưới nhện.",
+    "contraindication": "Bệnh nút xoang, nghẽn nhĩ thất độ 2–3; Shock tim, rối loạn chức năng thất trái, hạ huyết áp.",
+    "adr": "Đỏ bừng mặt, đau đầu, phù (mắt cá chân); Riêng Nifedipin: tim nhanh phản xạ; Riêng Nimodipin: hạ huyết áp, buồn nôn.",
+    "examTip": "Gặp Nimodipin nhớ ngay chỉ định đặc biệt: 'Phòng ngừa thiếu máu não muộn sau xuất huyết dưới nhện'."
+  },
+  {
+    "id": "htn_ccb_nondhp",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "CCB – nhóm non-DHP",
+    "drugs": [
+      "Diltiazem",
+      "Verapamil"
+    ],
+    "indication": "Diltiazem: Tăng huyết áp, rối loạn nhịp tim. Verapamil: Thiếu máu cơ tim (đau thắt ngực), rối loạn nhịp tim (và tăng huyết áp).",
+    "contraindication": "Bệnh nút xoang, nghẽn nhĩ thất độ 2–3; Shock tim, rối loạn chức năng thất trái (suy tim nặng), hạ huyết áp.",
+    "adr": "Nhịp tim chậm, block nhĩ-thất, phù (và táo bón ở Verapamil).",
+    "examTip": "Khác DHP gây tim nhanh phản xạ, non-DHP tác động lên tim nên gây 'nhịp tim chậm, block nhĩ-thất'."
+  },
+  {
+    "id": "htn_arb",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "ARB – Đối kháng thụ thể Angiotensin II",
+    "drugs": [
+      "Valsartan",
+      "Telmisartan",
+      "Irbesartan",
+      "Losartan"
+    ],
+    "indication": "Tăng huyết áp; Suy tim; Bệnh thận do ĐTĐ.",
+    "contraindication": "Hẹp động mạch thận hai bên; Vô niệu; Tăng kali máu (ngoài ra có suy thận, phụ nữ có thai).",
+    "adr": "Phù mạch; Tăng kali; Suy thận cấp; Hạ huyết áp liều đầu.",
+    "examTip": "ARB KHÔNG gây ho khan như ACEi; CCĐ đặc trưng nhất là 'Hẹp động mạch thận hai bên, tăng kali máu, vô niệu'."
+  },
+  {
+    "id": "htn_acei_cap_lis",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "ACEi (Captopril, Lisinopril)",
+    "drugs": [
+      "Captopril",
+      "Lisinopril"
+    ],
+    "indication": "Captopril: Tăng huyết áp, suy tim sung huyết, NMCT trong 24h đầu (huyết động ổn định), rối loạn chức năng thất trái sau NMCT, bệnh thận ĐTĐ type 1. Lisinopril: Tăng huyết áp, suy tim, NMCT cấp tính, biến chứng ở bệnh nhân ĐTĐ type 2.",
+    "contraindication": "Tiền sử phù mạch do dùng thuốc ức chế men chuyển, tự phát hoặc di truyền; Dùng đồng thời aliskiren trên bệnh nhân ĐTĐ; Hẹp động mạch thận 2 bên hoặc hẹp ĐM thận một bên (và mẫn cảm, PNCT).",
+    "adr": "Captopril: Ho, khó thở, giảm vị giác, chóng mặt, rối loạn giấc ngủ, buồn nôn, tiêu chảy, táo bón, khô miệng, rụng tóc. Lisinopril: Ho khan, choáng váng, nhức đầu, hạ HA thế đứng, tiêu chảy, nôn, rối loạn chức năng thận.",
+    "examTip": "ACEi có CCĐ rất đặc trưng: 'Tiền sử phù mạch do ACEi' và 'Hẹp động mạch thận 2 bên'."
+  },
+  {
+    "id": "htn_acei_per_ena",
+    "groupCategory": "TĂNG HUYẾT ÁP",
+    "subgroup": "ACEi (Perindopril, Enalapril)",
+    "drugs": [
+      "Perindopril",
+      "Enalapril"
+    ],
+    "indication": "Perindopril: Tăng huyết áp, suy tim, bệnh động mạch vành ổn định. Enalapril: Tăng huyết áp, suy tim, phòng ngừa suy tim có triệu chứng.",
+    "contraindication": "Tiền sử phù mạch do dùng thuốc ức chế men chuyển, tự phát hoặc di truyền; Dùng đồng thời aliskiren trên bệnh nhân ĐTĐ; Hẹp động mạch thận 2 bên hoặc hẹp ĐM thận một bên (và mẫn cảm, PNCT).",
+    "adr": "Perindopril: Ho, khó thở, choáng váng, đau đầu, chóng mặt, rối loạn thị giác, mất vị giác, rối loạn tiêu hóa. Enalapril: Ho, chóng mặt, buồn nôn, suy nhược, mệt mỏi, mờ mắt.",
+    "examTip": "ADR điển hình nhất của cả 4 thuốc ACEi là 'Ho khan' và 'Hạ huyết áp thế đứng / choáng váng'."
+  }
+];
+
+  /* ================= THEME (LIGHT / DARK) ================= */
+  function applyTheme(isDark) {
+    document.body.classList.toggle("dark-mode", isDark);
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) btn.innerText = isDark ? "☀️ Nền sáng" : "🌙 Nền tối";
+    try { localStorage.setItem("qzdltest_6nhom_theme", isDark ? "dark" : "light"); } catch (e) {}
+  }
+  function toggleTheme() {
+    applyTheme(!document.body.classList.contains("dark-mode"));
+  }
+  (function initTheme() {
+    try { if (localStorage.getItem("qzdltest_6nhom_theme") === "dark") applyTheme(true); } catch (e) {}
+  })();
+
+    /* ================= YOUTUBE + LOCAL MP3 + SYNTH MUSIC CONTROLLER ================= */
+  const DEFAULT_YT_ID = "lTRiuFIWV54";
+  let currentYtId = DEFAULT_YT_ID;
+  let currentListId = null;
+  let ytPlayer = null;
+  let ytReady = false;
+  let userMutedMusic = false;
+  let audioSourceMode = "yt"; // "yt" | "local" | "synth"
+  let audioCtx = null;
+  let synthTimer = null;
+  let miniVideoCollapsed = false;
+
+  const musicBtn = document.getElementById("musicToggleBtn");
+  const ytInput = document.getElementById("ytUrlInput");
+  const ytStatusEl = document.getElementById("ytStatusText");
+  const ytMiniBox = document.getElementById("ytMiniBox");
+  const localAudio = document.getElementById("localAudioPlayer");
+  const isFileProtocol = window.location.protocol === "file:";
+
+  function setMusicStatus(msg, isWarn = false) {
+    if (!ytStatusEl) return;
+    ytStatusEl.innerHTML = msg;
+    ytStatusEl.classList.toggle("warn", isWarn);
+  }
+
+  function toggleMiniVideo() {
+    miniVideoCollapsed = !miniVideoCollapsed;
+    ytMiniBox.classList.toggle("collapsed", miniVideoCollapsed);
+    document.getElementById("btnToggleMiniVideo").innerText = miniVideoCollapsed ? "📺 Hiện YT" : "📺 Ẩn YT";
+  }
+
+  function parseYoutubeUrl(url) {
+    if (!url) return null;
+    const trimmed = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return { videoId: trimmed, listId: null };
+    let videoId = null;
+    let listId = null;
+    const vidMatch = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/);
+    if (vidMatch) videoId = vidMatch[1];
+    const listMatch = trimmed.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+    if (listMatch) listId = listMatch[1];
+    if (!videoId && !listId) return null;
+    return { videoId, listId };
+  }
+
+  (function initSavedYt() {
+    try {
+      const savedUrl = localStorage.getItem("qzdltest_6nhom_yt");
+      if (savedUrl) {
+        const parsed = parseYoutubeUrl(savedUrl);
+        if (parsed) {
+          if (parsed.videoId) currentYtId = parsed.videoId;
+          if (parsed.listId) currentListId = parsed.listId;
+          ytInput.value = savedUrl;
+        }
+      }
+    } catch (e) {}
+  })();
+
+  if (isFileProtocol) {
+    setMusicStatus("⚠️ Bạn đang mở file trực tiếp (file://) nên YouTube có thể chặn nhúng. Hãy dùng <strong>📂 Nhạc máy</strong> hoặc chạy qua <code>http://localhost</code> / GitHub Pages.", true);
+  }
+
+  function createYoutubePlayer() {
+    if (typeof YT === "undefined" || typeof YT.Player !== "function") return;
+    const holder = document.getElementById("ytMiniBox");
+    holder.innerHTML = '<div id="ytPlayer"></div>';
+    ytReady = false;
+
+    const pVars = {
+      autoplay: userMutedMusic ? 0 : 1,
+      loop: 1,
+      controls: 1,
+      modestbranding: 1,
+      rel: 0
+    };
+    if (currentListId) {
+      pVars.listType = "playlist";
+      pVars.list = currentListId;
+    } else if (currentYtId) {
+      pVars.playlist = currentYtId;
+    }
+
+    ytPlayer = new YT.Player("ytPlayer", {
+      height: "144",
+      width: "256",
+      videoId: currentListId ? undefined : currentYtId,
+      playerVars: pVars,
+      events: {
+        onReady: (event) => {
+          ytReady = true;
+          try {
+            const iframe = event.target.getIframe();
+            if (iframe) {
+              iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+              iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            }
+          } catch (e) {}
+          event.target.setVolume(55);
+          if (!userMutedMusic && audioSourceMode === "yt") {
+            event.target.playVideo();
+          }
+        },
+        onStateChange: (event) => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            const title = (ytPlayer.getVideoData && ytPlayer.getVideoData().title) || "YouTube";
+            setMusicStatus(`🎵 Đang phát YouTube: <strong>${title}</strong>`, false);
+          } else if (event.data === YT.PlayerState.ENDED && !userMutedMusic && !currentListId) {
+            ytPlayer.playVideo();
+          }
+        },
+        onError: (event) => {
+          const code = event.data;
+          let reason = "Video này không cho phép phát nhúng (lỗi " + code + ").";
+          if (code === 153 || isFileProtocol) {
+            reason = "Trình duyệt đang chặn YouTube do mở file trực tiếp (file://). Hãy bấm <strong>📂 Nhạc máy</strong> để chọn file MP3 hoặc mở qua GitHub Pages / localhost.";
+          } else if (code === 101 || code === 150) {
+            reason = "Chủ kênh YouTube đã tắt tính năng nhúng video này. Hãy thử link YouTube khác (bản lyric/lofi) hoặc chọn <strong>📂 Nhạc máy</strong>.";
+          }
+          setMusicStatus("⚠️ " + reason, true);
+          audioSourceMode = "synth";
+          if (!userMutedMusic) startSynthLoop();
+        }
+      }
+    });
+  }
+
+  const ytScriptTag = document.createElement("script");
+  ytScriptTag.src = "https://www.youtube.com/iframe_api";
+  ytScriptTag.onerror = () => {
+    setMusicStatus("⚠️ Không tải được YouTube API (mất mạng). Đang dùng nhạc nền dự phòng hoặc bạn hãy chọn <strong>📂 Nhạc máy</strong>.", true);
+    audioSourceMode = "synth";
+    if (!userMutedMusic) startSynthLoop();
+  };
+  document.head.appendChild(ytScriptTag);
+
+  function onYouTubeIframeAPIReady() {
+    createYoutubePlayer();
+  }
+
+  function loadYoutubeFromInput() {
+    const rawUrl = ytInput.value.trim();
+    const parsed = parseYoutubeUrl(rawUrl);
+    if (!parsed) {
+      alert("Link YouTube chưa hợp lệ! Hãy dán link dạng https://www.youtube.com/watch?v=... hoặc https://youtu.be/...");
+      return;
+    }
+
+    currentYtId = parsed.videoId || DEFAULT_YT_ID;
+    currentListId = parsed.listId || null;
+    userMutedMusic = false;
+    audioSourceMode = "yt";
+    localAudio.pause();
+    stopSynthLoop();
+    updateMusicUI(true);
+    setMusicStatus("⏳ Đang tải video YouTube...", false);
+
+    try { localStorage.setItem("qzdltest_6nhom_yt", rawUrl); } catch (e) {}
+
+    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function" && !currentListId) {
+      ytPlayer.loadVideoById({ videoId: currentYtId, startSeconds: 0 });
+      ytPlayer.playVideo();
+    } else {
+      createYoutubePlayer();
+    }
+  }
+
+  function handleLocalAudioFile(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+      ytPlayer.pauseVideo();
+    }
+    stopSynthLoop();
+    userMutedMusic = false;
+    audioSourceMode = "local";
+    localAudio.src = URL.createObjectURL(file);
+    localAudio.volume = 0.6;
+    localAudio.play();
+    updateMusicUI(true);
+    setMusicStatus(`🎶 Đang phát nhạc từ máy: <strong>${file.name}</strong>`, false);
+  }
+
+  function startSynthLoop() {
+    if (synthTimer || userMutedMusic) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const chords = [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 329.63],
+        [196.00, 246.94, 293.66, 329.63]
+      ];
+      let step = 0;
+      const playChord = () => {
+        if (userMutedMusic || !audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        chords[step % chords.length].forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.025, now + 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 2.4);
+        });
+        step++;
+      };
+      playChord();
+      synthTimer = setInterval(playChord, 2400);
+    } catch (e) {}
+  }
+
+  function stopSynthLoop() {
+    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  }
+
+  function updateMusicUI(isOn) {
+    if (!musicBtn) return;
+    musicBtn.innerText = isOn ? "🔊 Bật nhạc" : "🔇 Tắt nhạc";
+    musicBtn.classList.toggle("music-on", isOn);
+  }
+
+  function toggleMusic() {
+    if (!userMutedMusic) {
+      userMutedMusic = true;
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
+      localAudio.pause();
+      stopSynthLoop();
+      updateMusicUI(false);
+    } else {
+      userMutedMusic = false;
+      updateMusicUI(true);
+      if (audioSourceMode === "local" && localAudio.src) {
+        localAudio.play();
+      } else if (audioSourceMode === "yt" && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+        ytPlayer.playVideo();
+      } else {
+        startSynthLoop();
+      }
+    }
+  }
+
+  ["click", "touchstart", "keydown"].forEach(evt => {
+    document.addEventListener(evt, function unlockAudio() {
+      if (!userMutedMusic) {
+        if (audioSourceMode === "local" && localAudio.src && localAudio.paused) {
+          localAudio.play().catch(() => {});
+        } else if (audioSourceMode === "yt" && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+          ytPlayer.playVideo();
+        } else if (audioSourceMode === "synth") {
+          startSynthLoop();
+        }
+      }
+      document.removeEventListener(evt, unlockAudio);
+    }, { once: true });
+  });
+
+  /* ================= HELPERS & NAVIGATION ================= */
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  let currentMode = "quiz";
+
+  function switchMode(mode) {
+    currentMode = mode;
+    ["quiz", "trap", "exam", "ref"].forEach(m => {
+      document.getElementById("tab" + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle("active", m === mode);
+      document.getElementById("section" + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle("hidden", m !== mode);
+    });
+
+    const showBar = (mode === "quiz" || mode === "ref");
+    document.getElementById("sharedFilterBar").classList.toggle("hidden", !showBar);
+    document.getElementById("colFilter").classList.toggle("hidden", mode !== "quiz");
+    document.getElementById("quizBtns").classList.toggle("hidden", mode !== "quiz");
+
+    if (mode === "trap" && trapQuestions.length === 0) initTrapQuiz();
+    if (mode === "exam" && document.getElementById("examSheetList").innerHTML.trim() === "") generateExamSheet();
+    if (mode === "ref") renderRefList();
+  }
+
+  function handleFilterChange() {
+    if (currentMode === "quiz") resetQuiz(false);
+    else if (currentMode === "ref") renderRefList();
+  }
+
+  /* ================= MODE 1: QUIZ 3 COLUMNS ================= */
+  let isSingleDrug = false;
+  let isWrongOnly = false;
+  let wrongKeys = new Set();
+  let quizQuestions = [];
+  let quizIdx = 0;
+  let quizOk = 0;
+  let quizErr = 0;
+  const letters = ["A", "B", "C", "D"];
+
+  const colMeta = {
+    indication: { label: "Chỉ định / Phổ kháng khuẩn", cls: "ind", ask: "có Chỉ định / Phổ kháng khuẩn nào dưới đây?" },
+    contraindication: { label: "Chống chỉ định", cls: "ccd", ask: "có Chống chỉ định nào dưới đây?" },
+    adr: { label: "Tác dụng không mong muốn (ADR)", cls: "adr", ask: "gây ra các ADR điển hình nào dưới đây?" }
+  };
+
+  function toggleSingleDrug() {
+    isSingleDrug = !isSingleDrug;
+    document.getElementById("chipSingleDrug").classList.toggle("active", isSingleDrug);
+    resetQuiz(true);
+  }
+
+  function buildQuizPool(shouldShuffle, onlyWrong = false) {
+    const grpFilter = document.getElementById("groupFilter").value;
+    const cFilter = document.getElementById("colFilter").value;
+    const cols = cFilter === "ALL" ? ["indication", "contraindication", "adr"] : [cFilter];
+
+    let baseItems = grpFilter === "ALL" ? [...drugItems] : drugItems.filter(d => d.groupCategory === grpFilter);
+    let pairs = [];
+
+    baseItems.forEach(item => {
+      cols.forEach(col => {
+        const key = `${item.id}::${col}`;
+        if (!onlyWrong || wrongKeys.has(key)) {
+          pairs.push({ item, col, key });
+        }
+      });
+    });
+
+    if (shouldShuffle) pairs = shuffleArray(pairs);
+
+    return pairs.map(pair => {
+      const { item, col, key } = pair;
+      const correctText = item[col];
+
+      // Lấy 3 đáp án nhiễu cùng cột (ưu tiên cùng hệ cơ quan, tránh trùng chuỗi X)
+      const isXCorrect = correctText.startsWith("X (");
+      const filterDistractor = (d) => {
+        if (d.id === item.id) return false;
+        if (d[col] === correctText) return false;
+        if (isXCorrect && d[col].startsWith("X (")) return false;
+        return true;
+      };
+
+      const sameGrpTexts = [...new Set(
+        drugItems
+          .filter(d => d.groupCategory === item.groupCategory && filterDistractor(d))
+          .map(d => d[col])
+      )];
+      const otherGrpTexts = [...new Set(
+        drugItems
+          .filter(d => d.groupCategory !== item.groupCategory && filterDistractor(d))
+          .map(d => d[col])
+      )];
+
+      let distractors = shuffleArray(sameGrpTexts).slice(0, 2);
+      if (distractors.length < 3) {
+        const extra = shuffleArray(otherGrpTexts.filter(t => !distractors.includes(t)));
+        distractors = distractors.concat(extra.slice(0, 3 - distractors.length));
+      }
+
+      const rawOpts = [
+        { text: correctText, isCorrect: true },
+        ...distractors.map(t => ({ text: t, isCorrect: false }))
+      ];
+
+      const singleDrug = item.drugs[Math.floor(Math.random() * item.drugs.length)];
+      const displaySubject = isSingleDrug
+        ? singleDrug
+        : `${item.subgroup} (${item.drugs.join(", ")})`;
+
+      return {
+        key,
+        item,
+        col,
+        displaySubject,
+        options: shuffleArray(rawOpts),
+        selectedIndex: null
+      };
+    });
+  }
+
+  function resetQuiz(shouldShuffle = false) {
+    isWrongOnly = false;
+    quizQuestions = buildQuizPool(shouldShuffle, false);
+    quizIdx = 0;
+    quizOk = 0;
+    quizErr = 0;
+    renderQuiz(false);
+  }
+
+  function practiceWrongOnly() {
+    if (wrongKeys.size === 0) {
+      alert("Bạn chưa làm sai câu nào để ôn lại!");
+      return;
+    }
+    isWrongOnly = true;
+    quizQuestions = buildQuizPool(true, true);
+    quizIdx = 0;
+    quizOk = 0;
+    quizErr = 0;
+    renderQuiz(false);
+  }
+
+  function renderQuiz(shouldScrollTop = false) {
+    document.getElementById("btnWrongOnly").innerText = `🔁 Ôn câu sai (${wrongKeys.size})`;
+
+    if (quizQuestions.length === 0) {
+      document.getElementById("questionTitle").innerText = "Không có câu hỏi phù hợp bộ lọc.";
+      document.getElementById("optionsContainer").innerHTML = "";
+      return;
+    }
+
+    const q = quizQuestions[quizIdx];
+    const meta = colMeta[q.col];
+
+    document.getElementById("counterText").innerText = `${isWrongOnly ? "[Ôn câu sai] " : ""}Câu ${quizIdx + 1} / ${quizQuestions.length}`;
+    document.getElementById("okText").innerText = `Đúng: ${quizOk}`;
+    document.getElementById("errText").innerText = `Sai: ${quizErr}`;
+    document.getElementById("groupTag").innerText = q.item.groupCategory;
+
+    const colTag = document.getElementById("colTag");
+    colTag.innerText = meta.label;
+    colTag.className = `col-badge ${meta.cls}`;
+
+    document.getElementById("questionTitle").innerHTML = `
+      ${isSingleDrug ? "Hoạt chất" : "Nhóm thuốc"} <span class="drug-hl">${q.displaySubject}</span> ${meta.ask}
+    `;
+
+    const optionsContainer = document.getElementById("optionsContainer");
+    optionsContainer.innerHTML = "";
+    const isAnswered = q.selectedIndex !== null;
+
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.disabled = isAnswered;
+      if (isAnswered) {
+        if (opt.isCorrect) btn.classList.add("correct");
+        else if (idx === q.selectedIndex) btn.classList.add("wrong");
+      }
+      btn.innerHTML = `<span class="opt-letter">${letters[idx]}.</span><span>${opt.text}</span>`;
+      btn.onclick = () => selectQuizOption(idx);
+      optionsContainer.appendChild(btn);
+    });
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    if (!isAnswered) {
+      feedbackBox.className = "feedback";
+      feedbackBox.innerHTML = "";
+    } else {
+      const chosen = q.options[q.selectedIndex];
+      const fullGroupInfo = isSingleDrug
+        ? `<br>📌 <strong>Nhóm đầy đủ:</strong> ${q.item.subgroup} <em>(${q.item.drugs.join(", ")})</em>`
+        : "";
+      const tipHTML = q.item.examTip ? `<div class="tip-box">💡 <strong>Mẹo nhớ đi thi:</strong> ${q.item.examTip}</div>` : "";
+
+      if (chosen.isCorrect) {
+        feedbackBox.className = "feedback show-correct";
+        feedbackBox.innerHTML = `🎉 <strong>Chính xác!</strong>${fullGroupInfo}${tipHTML}`;
+      } else {
+        feedbackBox.className = "feedback show-wrong";
+        feedbackBox.innerHTML = `❌ <strong>Chưa chính xác!</strong> Đáp án đúng đã được tô xanh ở trên.${fullGroupInfo}${tipHTML}`;
+      }
+    }
+
+    document.getElementById("btnPrev").disabled = quizIdx === 0;
+    document.getElementById("btnNext").innerText = quizIdx === quizQuestions.length - 1 ? "Hoàn thành 🎉" : "Câu tiếp theo ➡";
+
+    if (shouldScrollTop) {
+      setTimeout(() => {
+        document.getElementById("questionAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+  }
+
+  function selectQuizOption(idx) {
+    const q = quizQuestions[quizIdx];
+    if (q.selectedIndex !== null) return;
+    q.selectedIndex = idx;
+    if (q.options[idx].isCorrect) {
+      quizOk++;
+      wrongKeys.delete(q.key);
+    } else {
+      quizErr++;
+      wrongKeys.add(q.key);
+    }
+    renderQuiz(false);
+    setTimeout(() => {
+      document.getElementById("navFooter").scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 80);
+  }
+
+  function prevQuestion() { if (quizIdx > 0) { quizIdx--; renderQuiz(true); } }
+  function nextQuestion() {
+    if (quizIdx < quizQuestions.length - 1) { quizIdx++; renderQuiz(true); }
+    else alert(`Bạn đã hoàn thành ${quizQuestions.length} câu!\n- Đúng: ${quizOk}\n- Sai: ${quizErr}`);
+  }
+
+  /* ================= MODE 2: EXAM TRAP QUIZ (ALL 6 SYSTEMS) ================= */
+  const trapBank = [
+    {
+      tag: "Hệ Tiêu hóa • Quy tắc dấu X",
+      q: "Theo bảng tổng hợp lớp 23DS112 đã được Cô Minh duyệt sửa, nhóm thuốc tiêu hóa nào sau đây bắt buộc gạch dấu <strong>X</strong> vào cột Chống chỉ định?",
+      opts: [
+        { t: "AlPO4, Sucralfat, Kháng histamin H2 (Cimetidin, Famotidin...) và PPIs (Omeprazol...)", ok: true },
+        { t: "Loperamid, Bisacodyl và Racecadotril", ok: false },
+        { t: "Al(OH)3 và Mg(OH)2", ok: false },
+        { t: "Lactulose và Attapulgit", ok: false }
+      ],
+      exp: "AlPO4, Sucralfat, kháng H2 và PPIs không có CCĐ đặc hiệu ngoài 5 đối tượng chung nên Cô Minh yêu cầu gạch dấu X (để trống sẽ không chấm điểm)."
+    },
+    {
+      tag: "Hệ Tiêu hóa • Antacid",
+      q: "Phân biệt sự khác nhau về Chống chỉ định và ADR giữa <strong>Al(OH)3</strong> và <strong>Mg(OH)2</strong>?",
+      opts: [
+        { t: "Al(OH)3 gây táo bón (CCĐ viêm ruột thừa, chảy máu tiêu hóa); Mg(OH)2 gây tiêu chảy thẩm thấu (CCĐ suy thận nặng)", ok: true },
+        { t: "Al(OH)3 gây tiêu chảy thẩm thấu; Mg(OH)2 gây táo bón nặng", ok: false },
+        { t: "Cả hai đều gạch dấu X ở cột Chống chỉ định", ok: false },
+        { t: "Mg(OH)2 chỉ định điều trị tăng phosphat huyết", ok: false }
+      ],
+      exp: "Al(OH)3 gây táo bón và trị tăng phosphat huyết; Mg(OH)2 gây tiêu chảy thẩm thấu và CCĐ ở suy thận nặng."
+    },
+    {
+      tag: "Hệ Tiêu hóa • Điều trị tiêu chảy",
+      q: "Thuốc điều trị tiêu chảy <strong>Racecadotril</strong> có chống chỉ định đặc hiệu nào trong bảng tổng hợp?",
+      opts: [
+        { t: "Tiền sử phù mạch khi dùng thuốc ức chế ACE; Không dung nạp fructose di truyền", ok: true },
+        { t: "Trẻ em dưới 2 tuổi và viêm đại tràng giả mạc", ok: false },
+        { t: "Gạch dấu X vì không có chống chỉ định", ok: false },
+        { t: "Bệnh nhược cơ và hội chứng Parkinson", ok: false }
+      ],
+      exp: "Racecadotril dùng được cho trẻ ≥ 3 tháng tuổi, CCĐ ở người có tiền sử phù mạch do ACEi hoặc không dung nạp fructose di truyền."
+    },
+    {
+      tag: "Hệ Hô hấp • Quy tắc dấu X",
+      q: "Trong Hệ Hô hấp (Buổi 10), những hoạt chất nào được Cô Minh sửa đánh dấu <strong>X</strong> ở cột Chống chỉ định?",
+      opts: [
+        { t: "Acetylcystein, Bromhexin và nhóm kháng H1 thế hệ 2 (Fexofenadin, Loratadin, Cetirizin)", ok: true },
+        { t: "Ambroxol, Dextromethorphan và Guaifenesin", ok: false },
+        { t: "Diphenhydramin và Clorpheniramin", ok: false },
+        { t: "Prednisolon và Methylprednisolon", ok: false }
+      ],
+      exp: "Acetylcystein, Bromhexin, Fexofenadin, Loratadin, Cetirizin gạch dấu X; còn Ambroxol CCĐ loét dạ dày – tá tràng tiến triển."
+    },
+    {
+      tag: "Hệ Hô hấp • Corticosteroid",
+      q: "Phân biệt ADR đặc trưng giữa <strong>ICS</strong> (Fluticason, Budesonid) và <strong>OCS</strong> (Prednisolon, Methylprednisolon)?",
+      opts: [
+        { t: "ICS gây ADR tại chỗ (khàn giọng, nhiễm nấm Candida hầu họng, ho); OCS gây ADR hệ thống (Cushing, THA, tăng đường huyết, loét dạ dày, loãng xương, suy thượng thận)", ok: true },
+        { t: "ICS gây hội chứng Cushing và loãng xương; OCS chỉ gây khàn giọng", ok: false },
+        { t: "Cả hai đều gây run đầu ngón tay và hạ kali huyết", ok: false },
+        { t: "OCS dùng cắt cơn hen cấp trong 3 phút", ok: false }
+      ],
+      exp: "ICS tác dụng tại chỗ đường hô hấp trên nên gây khàn giọng, nấm Candida hầu họng; OCS vào tuần hoàn chung nên gây 6 ADR toàn thân."
+    },
+    {
+      tag: "Hệ Hô hấp • Giảm ho & Long đàm",
+      q: "Mốc tuổi chống chỉ định của <strong>Dextromethorphan</strong> và <strong>Guaifenesin</strong> lần lượt là bao nhiêu?",
+      opts: [
+        { t: "Dextromethorphan: Trẻ em < 6 tuổi; Guaifenesin: Trẻ em < 4 tuổi", ok: true },
+        { t: "Dextromethorphan: Trẻ em < 2 tuổi; Guaifenesin: Trẻ em < 12 tuổi", ok: false },
+        { t: "Cả hai đều chống chỉ định cho trẻ < 18 tuổi", ok: false },
+        { t: "Cả hai đều gạch dấu X ở cột Chống chỉ định", ok: false }
+      ],
+      exp: "Dextromethorphan CCĐ trẻ < 6 tuổi (kèm hen, suy hô hấp, dùng IMAO trong 2 tuần); Guaifenesin CCĐ trẻ < 4 tuổi."
+    },
+    {
+      tag: "Hệ Thần kinh • Paracetamol & NSAIDs",
+      q: "Sau khi loại trừ mẫn cảm và suy gan nặng, chống chỉ định đặc hiệu còn lại trên bảng tổng hợp của <strong>Paracetamol</strong> là gì?",
+      opts: [
+        { t: "Bệnh nhân thiếu hụt enzym G6PD", ok: true },
+        { t: "Loét dạ dày – tá tràng tiến triển và suy tim độ III–IV", ok: false },
+        { t: "Gạch dấu X vì không có chống chỉ định", ok: false },
+        { t: "Chấn thương sọ não, tăng áp lực nội sọ", ok: false }
+      ],
+      exp: "Paracetamol CCĐ ở bệnh nhân thiếu G6PD (loét dạ dày, suy tim độ III–IV là của NSAIDs; tăng áp lực nội sọ là của Opioid)."
+    },
+    {
+      tag: "Hệ Thần kinh • Thuốc ngủ & SSRIs",
+      q: "Tác dụng phụ đặc trưng của <strong>Z-drugs</strong> (Zolpidem, Zopiclon) và chống chỉ định nguy hiểm nhất của <strong>SSRIs</strong> (Fluoxetin, Sertralin...) là gì?",
+      opts: [
+        { t: "Z-drugs gây mất trí nhớ thuận chiều; SSRIs CCĐ dùng chung thuốc IMAO (gây hội chứng serotonin)", ok: true },
+        { t: "Z-drugs gây hội chứng Reye; SSRIs gây loét dạ dày", ok: false },
+        { t: "Z-drugs gây suy vỏ thượng thận; SSRIs gây nấm Candida miệng", ok: false },
+        { t: "Cả hai đều gây tăng huyết áp và giữ muối nước", ok: false }
+      ],
+      exp: "Z-drugs gây mất trí nhớ thuận chiều, ngủ gật; SSRIs tuyệt đối không phối hợp IMAO do hội chứng serotonin."
+    },
+    {
+      tag: "Đái tháo đường • Chống chỉ định",
+      q: "Trên phiếu thi bốc trúng <strong>Liraglutide</strong> (đồng vận GLP-1), ý nào sau đây ghi vào cột Chống chỉ định sẽ được <strong>tính điểm hợp lệ</strong>?",
+      opts: [
+        { t: "Tiền sử ung thư biểu mô tuyến giáp thể tủy (MTC) hoặc hội chứng MEN 2", ok: true },
+        { t: "Mẫn cảm với Liraglutide và suy gan nặng", ok: false },
+        { t: "Phụ nữ đang cho con bú và suy thận nặng", ok: false },
+        { t: "Gạch dấu X vì không có chống chỉ định", ok: false }
+      ],
+      exp: "Suy gan, suy thận, PNCT, PNCCB, mẫn cảm nằm trong 5 đối tượng chung bị loại trừ. CCĐ đặc hiệu của Liraglutide là tiền sử ung thư tuyến giáp thể tủy hoặc MEN 2."
+    },
+    {
+      tag: "Đái tháo đường • ADR",
+      q: "Khi điền cột ADR của <strong>Metformin</strong>, cặp ý nào sau đây chuẩn xác và không bị trừ điểm quy chế?",
+      opts: [
+        { t: "Giảm hấp thu vitamin B12; Nhiễm toan acid lactic (kèm rối loạn tiêu hóa)", ok: true },
+        { t: "Dị ứng nổi mề đay; Mẫn cảm với thuốc", ok: false },
+        { t: "Hạ đường huyết quá mức; Tăng cân nhanh", ok: false },
+        { t: "Viêm mũi hầu; Nhiễm trùng đường hô hấp trên", ok: false }
+      ],
+      exp: "Metformin không gây hạ đường huyết quá mức hay tăng cân; 2 ADR đặc trưng nhất là giảm hấp thu vitamin B12 và nhiễm toan acid lactic."
+    },
+    {
+      tag: "Đái tháo đường • Chống chỉ định",
+      q: "Cột Chống chỉ định đặc hiệu của <strong>Acarbose</strong> bao gồm nhóm bệnh lý nào?",
+      opts: [
+        { t: "Bệnh lý đường ruột mạn tính, viêm loét đại tràng, tắc ruột, ĐTĐ type 1", ok: true },
+        { t: "Tiền sử ung thư tuyến giáp thể tủy", ok: false },
+        { t: "Hẹp động mạch thận hai bên", ok: false },
+        { t: "Bệnh nhược cơ và thủng màng nhĩ", ok: false }
+      ],
+      exp: "Acarbose tác động tại ruột non nên CCĐ trong bệnh lý đường ruột mạn tính, viêm loét đại tràng, tắc ruột và ĐTĐ type 1 / nhiễm toan ceton."
+    },
+    {
+      tag: "Kháng sinh • Phổ kháng khuẩn",
+      q: "Trong nhóm Cephalosporin, hoạt chất nào có phổ kháng khuẩn đặc hiệu trên <strong>MRSA</strong> (tụ cầu vàng kháng methicillin)?",
+      opts: [
+        { t: "Ceftaroline (Cephalosporin thế hệ 5)", ok: true },
+        { t: "Cefepim (Cephalosporin thế hệ 4)", ok: false },
+        { t: "Cefuroxim (Cephalosporin thế hệ 2)", ok: false },
+        { t: "Cephalexin (Cephalosporin thế hệ 1)", ok: false }
+      ],
+      exp: "Ceftaroline (thế hệ 5) là Cephalosporin duy nhất trong danh sách thi có phổ trên MRSA; Cefepim (thế hệ 4) mạnh trên trực khuẩn mủ xanh."
+    },
+    {
+      tag: "Kháng sinh • ADR đặc trưng",
+      q: "Bốc trúng <strong>Cefoperazon</strong> (Cephalosporin thế hệ 3), 2 ADR đặc trưng riêng của hoạt chất này trong bảng tổng hợp là gì?",
+      opts: [
+        { t: "Giảm prothrombin máu (gây chảy máu) và phản ứng giống disulfiram khi uống rượu", ok: true },
+        { t: "Điếc không hồi phục và hội chứng người đỏ", ok: false },
+        { t: "Đứt gân Achilles và nhạy cảm ánh sáng", ok: false },
+        { t: "Ho khan dai dẳng và tăng kali huyết", ok: false }
+      ],
+      exp: "Cefoperazon gây giảm prothrombin máu và phản ứng giống disulfiram nếu bệnh nhân uống rượu."
+    },
+    {
+      tag: "Kháng sinh • Chống chỉ định",
+      q: "Thuốc nào trong nhóm Carbapenem có chống chỉ định đặc biệt: <em>'Quá mẫn với thuốc gây tê loại amid (không dùng dung dịch pha lidocain để tiêm bắp)'</em>?",
+      opts: [
+        { t: "Ertapenem", ok: true },
+        { t: "Imipenem", ok: false },
+        { t: "Meropenem", ok: false },
+        { t: "Aztreonam", ok: false }
+      ],
+      exp: "Ertapenem dạng tiêm bắp pha với lidocain 1% nên CCĐ ở người dị ứng thuốc tê nhóm amid."
+    },
+    {
+      tag: "Kháng sinh • ADR",
+      q: "Trong nhóm Carbapenem, thuốc nào gây nguy cơ <strong>động kinh</strong> cao nhất (đặc biệt ở bệnh nhân suy thận)?",
+      opts: [
+        { t: "Imipenem", ok: true },
+        { t: "Ertapenem", ok: false },
+        { t: "Doripenem", ok: false },
+        { t: "Aztreonam", ok: false }
+      ],
+      exp: "Imipenem gây độc thần kinh/động kinh rõ rệt nhất ở bệnh nhân suy thận; Meropenem, Doripenem và Ertapenem ít gây động kinh hơn."
+    },
+    {
+      tag: "Kháng sinh • Phổ kháng khuẩn",
+      q: "Kháng sinh <strong>Aztreonam</strong> (nhóm Monobactam) có đặc điểm chỉ định & phổ kháng khuẩn nào nổi bật?",
+      opts: [
+        { t: "Dùng thay thế cho bệnh nhân dị ứng penicillin; chỉ diệt vi khuẩn Gram (-)", ok: true },
+        { t: "Chỉ diệt vi khuẩn Gram (+) và vi khuẩn kỵ khí", ok: false },
+        { t: "Chuyên trị vi khuẩn lao và ký sinh trùng Toxoplasma", ok: false },
+        { t: "Phổ rộng trên cả Gram (+), Gram (-), kỵ khí và MRSA", ok: false }
+      ],
+      exp: "Aztreonam không dị ứng chéo với Penicillin và chỉ có phổ trên vi khuẩn Gram (-)."
+    },
+    {
+      tag: "Kháng sinh • Chỉ định đặc hiệu",
+      q: "Trong 4 thuốc nhóm Macrolid, thuốc nào được phối hợp trong phác đồ tiệt trừ <strong>Helicobacter pylori</strong> và điều trị phức hợp <strong>MAC</strong>?",
+      opts: [
+        { t: "Clarithromycin", ok: true },
+        { t: "Spiramycin", ok: false },
+        { t: "Erythromycin", ok: false },
+        { t: "Acid nalidixic", ok: false }
+      ],
+      exp: "Clarithromycin dùng trong phác đồ tiệt trừ H. pylori và MAC; Spiramycin dùng trị Toxoplasma gondii."
+    },
+    {
+      tag: "Kháng sinh • Chống chỉ định",
+      q: "Ngoài mẫn cảm, chống chỉ định chung quan trọng nhất cần ghi cho nhóm <strong>Aminoglycosid</strong> (Gentamicin, Tobramycin, Streptomycin, Neomycin) là gì?",
+      opts: [
+        { t: "Bệnh nhược cơ (và thủng màng nhĩ với Gentamicin, tắc ruột với Neomycin/Kanamycin)", ok: true },
+        { t: "Hen phế quản và chậm nhịp xoang", ok: false },
+        { t: "Hẹp động mạch thận hai bên", ok: false },
+        { t: "Tiền sử ung thư tuyến giáp thể tủy", ok: false }
+      ],
+      exp: "Aminoglycosid ức chế phóng thích acetylcholin tại bản vận động thần kinh – cơ nên CCĐ tuyệt đối ở người bệnh nhược cơ."
+    },
+    {
+      tag: "Kháng sinh • Chống chỉ định",
+      q: "Hoạt chất nào trong nhóm Fluoroquinolon có chống chỉ định đặc biệt là <strong>'Người bệnh đang điều trị với tizanidin'</strong>?",
+      opts: [
+        { t: "Ciprofloxacin", ok: true },
+        { t: "Acid nalidixic", ok: false },
+        { t: "Moxifloxacin", ok: false },
+        { t: "Levofloxacin", ok: false }
+      ],
+      exp: "Ciprofloxacin ức chế mạnh CYP1A2 làm tăng vọt nồng độ tizanidin, gây tụt huyết áp và an thần quá mức."
+    },
+    {
+      tag: "Tăng huyết áp • Chỉ định đặc biệt",
+      q: "Trong nhóm CCB – DHP, thuốc nào có chỉ định riêng là <strong>'Phòng ngừa thiếu máu não muộn sau xuất huyết dưới nhện'</strong>?",
+      opts: [
+        { t: "Nimodipin", ok: true },
+        { t: "Amlodipin", ok: false },
+        { t: "Nifedipin", ok: false },
+        { t: "Verapamil", ok: false }
+      ],
+      exp: "Nimodipin thân dầu vượt qua hàng rào máu não tốt, ưu tiên giãn mạch máu não nên dùng phòng thiếu máu não muộn sau xuất huyết dưới nhện."
+    },
+    {
+      tag: "Tăng huyết áp • ADR",
+      q: "Điểm khác biệt về tác dụng phụ nội tiết giữa <strong>Spironolacton</strong> và <strong>Amilorid</strong> (cùng nhóm lợi tiểu giữ Kali) là gì?",
+      opts: [
+        { t: "Spironolacton gây tăng prolactin, vú to ở đàn ông, chảy sữa nhiều; Amilorid không gây", ok: true },
+        { t: "Amilorid gây vú to ở đàn ông; Spironolacton không gây", ok: false },
+        { t: "Cả hai đều gây hạ kali huyết nặng", ok: false },
+        { t: "Spironolacton gây ho khan dai dẳng", ok: false }
+      ],
+      exp: "Spironolacton có cấu trúc steroid kháng androgen nên gây vú to ở nam giới và chảy sữa; Amilorid chẹn trực tiếp kênh ENaC nên không gây ADR này."
+    },
+    {
+      tag: "Tăng huyết áp • Chống chỉ định",
+      q: "Bốc trúng <strong>Furosemid</strong> (lợi tiểu quai), cặp chống chỉ định nào sau đây chuẩn xác theo bảng tổng hợp của lớp?",
+      opts: [
+        { t: "Giảm thể tích máu/mất nước, hạ kali/natri huyết nặng, tiền hôn mê gan / hôn mê gan kèm xơ gan", ok: true },
+        { t: "Tăng kali huyết > 5,5 mmol/lít và bệnh Addison", ok: false },
+        { t: "Hen suyễn và chậm nhịp xoang", ok: false },
+        { t: "Hẹp động mạch thận hai bên và phù mạch", ok: false }
+      ],
+      exp: "Furosemid gây mất nước, hạ K+/Na+ và nhiễm kiềm chuyển hóa làm nặng thêm hôn mê gan nên CCĐ trong các tình trạng này."
+    },
+    {
+      tag: "Tăng huyết áp • Chống chỉ định",
+      q: "Cặp chống chỉ định đặc trưng của nhóm <strong>ARB</strong> (Valsartan, Telmisartan, Irbesartan, Losartan) và <strong>ACEi</strong> (Captopril, Lisinopril...) là gì?",
+      opts: [
+        { t: "Hẹp động mạch thận hai bên và tăng kali huyết (thêm tiền sử phù mạch với ACEi)", ok: true },
+        { t: "Hen phế quản và block nhĩ-thất độ 2–3", ok: false },
+        { t: "Tiền sử viêm gân, đứt gân", ok: false },
+        { t: "Bệnh nhược cơ và tắc ruột", ok: false }
+      ],
+      exp: "Cả ACEi và ARB đều giãn tiểu động mạch đi nên gây suy thận cấp ở người hẹp ĐM thận 2 bên, đồng thời giảm aldosteron gây tăng kali máu."
+    }
+  ];
+
+  let trapQuestions = [];
+  let trapIdx = 0;
+  let trapOk = 0;
+  let trapErr = 0;
+
+  function initTrapQuiz() {
+    trapQuestions = shuffleArray(trapBank).map(t => ({
+      ...t,
+      shuffledOpts: shuffleArray(t.opts),
+      selected: null
+    }));
+    trapIdx = 0;
+    trapOk = 0;
+    trapErr = 0;
+    renderTrap(false);
+  }
+
+  function renderTrap(scrollTop = false) {
+    const t = trapQuestions[trapIdx];
+    document.getElementById("trapCounter").innerText = `Câu ${trapIdx + 1} / ${trapQuestions.length}`;
+    document.getElementById("trapOk").innerText = `Đúng: ${trapOk}`;
+    document.getElementById("trapErr").innerText = `Sai: ${trapErr}`;
+    document.getElementById("trapSubTag").innerText = t.tag;
+    document.getElementById("trapTitle").innerHTML = t.q;
+
+    const box = document.getElementById("trapOptions");
+    box.innerHTML = "";
+    const answered = t.selected !== null;
+
+    t.shuffledOpts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.disabled = answered;
+      if (answered) {
+        if (opt.ok) btn.classList.add("correct");
+        else if (i === t.selected) btn.classList.add("wrong");
+      }
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}.</span><span>${opt.t}</span>`;
+      btn.onclick = () => {
+        if (t.selected !== null) return;
+        t.selected = i;
+        if (opt.ok) trapOk++;
+        else trapErr++;
+        renderTrap(false);
+        setTimeout(() => {
+          document.getElementById("trapFooter").scrollIntoView({ behavior: "smooth", block: "end" });
+        }, 80);
+      };
+      box.appendChild(btn);
+    });
+
+    const fb = document.getElementById("trapFeedback");
+    if (!answered) {
+      fb.className = "feedback";
+      fb.innerHTML = "";
+    } else {
+      const isRight = t.shuffledOpts[t.selected].ok;
+      fb.className = isRight ? "feedback show-correct" : "feedback show-wrong";
+      fb.innerHTML = `${isRight ? "🎉 <strong>Chuẩn quy chế!</strong>" : "❌ <strong>Dính bẫy rồi!</strong>"} ${t.exp}`;
+    }
+
+    document.getElementById("btnTrapPrev").disabled = trapIdx === 0;
+    document.getElementById("btnTrapNext").innerText = trapIdx === trapQuestions.length - 1 ? "Làm lại vòng mới 🔄" : "Câu tiếp theo ➡";
+
+    if (scrollTop) {
+      setTimeout(() => {
+        document.getElementById("trapAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+  }
+
+  function prevTrap() { if (trapIdx > 0) { trapIdx--; renderTrap(true); } }
+  function nextTrap() {
+    if (trapIdx < trapQuestions.length - 1) { trapIdx++; renderTrap(true); }
+    else initTrapQuiz();
+  }
+
+  /* ================= MODE 3: WRITTEN 3-COLUMN EXAM SHEET ================= */
+  const bannedCcdRegex = /(suy gan|suy thận|pnct|phụ nữ có thai|mang thai|pnccb|cho con bú|mẫn cảm|dị ứng)/i;
+  const bannedAdrRegex = /(mẫn cảm|dị ứng)/i;
+
+  function checkTrapInput(textareaEl, type) {
+    const val = textareaEl.value;
+    const warnEl = textareaEl.parentElement.querySelector(".trap-msg");
+    const hit = type === "ccd" ? bannedCcdRegex.test(val) : bannedAdrRegex.test(val);
+    textareaEl.classList.toggle("trap-warn", hit);
+    warnEl.classList.toggle("show", hit);
+  }
+
+  function generateExamSheet() {
+    const categories = ["TIÊU HÓA", "HÔ HẤP", "THẦN KINH", "ĐÁI THÁO ĐƯỜNG", "KHÁNG SINH", "TĂNG HUYẾT ÁP"];
+    const pickedCats = shuffleArray(categories).slice(0, 5);
+    const listEl = document.getElementById("examSheetList");
+    listEl.innerHTML = "";
+
+    pickedCats.forEach((cat, idx) => {
+      const pool = drugItems.filter(d => d.groupCategory === cat);
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const singleDrug = item.drugs[Math.floor(Math.random() * item.drugs.length)];
+      const card = document.createElement("div");
+      card.className = "exam-sheet-card";
+      card.innerHTML = `
+        <div class="exam-sheet-top">
+          <span class="exam-sheet-drug">Thuốc ${idx + 1}: ${singleDrug}</span>
+          <span class="tag">${item.groupCategory}</span>
+        </div>
+        <div class="exam-grid-inputs">
+          <div class="exam-col-box">
+            <label>1. Chỉ định / Phổ kháng khuẩn (0,25đ)</label>
+            <textarea placeholder="Tối thiểu 2 ý..."></textarea>
+          </div>
+          <div class="exam-col-box">
+            <label>2. Chống chỉ định (0,25đ)*</label>
+            <textarea placeholder="Tối thiểu 2 ý (gạch X nếu không có)..." oninput="checkTrapInput(this, 'ccd')"></textarea>
+            <div class="trap-msg">⚠️ Cảnh báo: Có từ thuộc 5 đối tượng loại trừ (suy gan, suy thận, PNCT, PNCCB, mẫn cảm)!</div>
+          </div>
+          <div class="exam-col-box">
+            <label>3. ADR điển hình (0,25đ)**</label>
+            <textarea placeholder="Tối thiểu 2 ADR điển hình..." oninput="checkTrapInput(this, 'adr')"></textarea>
+            <div class="trap-msg">⚠️ Cảnh báo: Tránh ghi mẫn cảm/dị ứng, hãy ghi ADR điển hình!</div>
+          </div>
+        </div>
+        <div class="exam-solution">
+          <div><strong>📌 Nhóm chuẩn:</strong> ${item.subgroup} <em>(${item.drugs.join(", ")})</em></div>
+          <div style="margin-top:4px;"><strong>• Chỉ định / Phổ:</strong> ${item.indication}</div>
+          <div style="margin-top:4px;"><strong>• Chống chỉ định:</strong> ${item.contraindication}</div>
+          <div style="margin-top:4px;"><strong>• ADR:</strong> ${item.adr}</div>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+  }
+
+  function revealExamSheet() {
+    document.querySelectorAll("#examSheetList .exam-solution").forEach(el => el.classList.add("show"));
+    setTimeout(() => {
+      document.getElementById("examFooter").scrollIntoView({ behavior: "smooth", block: "end" });
+    }, 80);
+  }
+
+  /* ================= MODE 4: QUICK REFERENCE ================= */
+  function renderRefList() {
+    const grp = document.getElementById("groupFilter").value;
+    const q = document.getElementById("refSearchInput").value.trim().toLowerCase();
+
+    const filtered = drugItems.filter(item => {
+      if (grp !== "ALL" && item.groupCategory !== grp) return false;
+      if (!q) return true;
+      return (
+        item.subgroup.toLowerCase().includes(q) ||
+        item.drugs.some(d => d.toLowerCase().includes(q)) ||
+        item.indication.toLowerCase().includes(q) ||
+        item.contraindication.toLowerCase().includes(q) ||
+        item.adr.toLowerCase().includes(q)
+      );
+    });
+
+    const container = document.getElementById("refListContainer");
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted);">Không tìm thấy mục nào khớp với "${q}".</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map((item, i) => `
+      <div class="ref-item">
+        <div class="ref-item-head">
+          <div class="ref-item-title">${i + 1}. ${item.subgroup}</div>
+          <span class="tag">${item.groupCategory}</span>
+        </div>
+        <div class="ref-row" style="color:var(--muted);"><strong>Hoạt chất:</strong> ${item.drugs.join(", ")}</div>
+        <div class="ref-row"><strong>🔹 Chỉ định / Phổ kháng khuẩn:</strong> ${item.indication}</div>
+        <div class="ref-row"><strong>🔸 Chống chỉ định:</strong> ${item.contraindication}</div>
+        <div class="ref-row"><strong>🔺 ADR:</strong> ${item.adr}</div>
+        <div class="tip-box">💡 <strong>Lưu ý thi Buổi 15:</strong> ${item.examTip}</div>
+      </div>
+    `).join("");
+  }
+
+  // Khởi chạy mặc định
+  resetQuiz(false);
+</script>
+</body>
+</html>
